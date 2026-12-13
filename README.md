@@ -68,11 +68,14 @@ thermomix-recipe-converter/
     ├── oven-and-pans.md        oven vs fan oven vs combi microwave, °F/gas mark, tins, preheating
     ├── sensor-and-thermometers.md  core temperatures, Thermomix Sensor and own thermometer
     ├── accessories.md          standard kit vs optional accessories (Friend, peeler, ...)
+    ├── stand-mixer.md          stand mixer (KitchenAid and others) as optional extra appliance
+    ├── hand-blender.md         hand blender (Bamix and others) as optional extra appliance
     ├── cookidoo-chrome.md      filling in the Cookidoo form via Claude in Chrome
     └── tm-models/
         ├── tm7.md
         ├── tm6.md
         └── tm5.md
+tests/                          converted test recipes and test sets with findings
 ```
 
 Only the files needed for the request are read: the profile of the chosen model, the units file only for cups or imperial, the Chrome file only when form filling is requested.

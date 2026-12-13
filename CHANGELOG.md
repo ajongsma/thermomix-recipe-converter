@@ -1,13 +1,37 @@
 # Changelog (this fork)
 
-## Test findings
+## v1.1 (2026-12-13)
+
+Skill:
+- Unknown model: write the "any model" version instead of assuming a TM7 (TM7-only steps don't exist on a TM6 or TM5).
+- TM7 lid rule rewritten from the Vorwerk TM7 manual: the lid locks only above speed 2.
+- New rules from the test runs: recipes for a pressure cooker, slow cooker or air fryer; source errors (missing units, list and method disagree); large liquid volumes (3 l stock, whole bird); cooking times over 99 min split; capacity counted including what is stirred in at the end; risotto stock about 3:1 by weight; a pan step in parallel with a long cook; Thermomix sources checked against the model profile, not copied.
+- TM7 Browning in Created Recipes: manual 120°C with the mode named in the step text (the typical-settings line clashed with section 6).
+- Odd imperial numbers converted back to their metric originals (13.53 fl oz = 400 ml); arborio row in the cups table.
+- Indonesian and Southeast Asian ingredient names (NL) in `reference/ingredient-names.md`.
+- Chrome form-filling offer now lives only in section 7 (it was also in section 6).
+- `reference/devices/` renamed to `reference/tm-models/`.
+
+Tests:
+- New: pumpkin soup (TM6, easy 5-star case), mushroom risotto (TM5), chilli con carne (TM7).
+- Indonesian test set: all 8 cases run on paper, results and findings added.
+- KitchenAid test set: cases 3, 5 and 7 run (pastry cream, pavlova, cookies); 4 and 6 need a working source, 8 and 9 a source.
+- Lasagne test: metric step no longer says "1/2 cup".
+
+Repository:
+- Release workflow: every `v*` tag builds the skill ZIP and publishes it as a GitHub release; README links to the latest ZIP.
+- README structure lists `stand-mixer.md`, `hand-blender.md` and `tests/`.
+
+## v1.0 (2026-12-13)
+
+First release on GitHub. Test findings up to then:
 - Test 1 (banana bread): eggs and spooned items had no rule -> added "no weighing" / "by spoon" lines; quick-bread batter setting added (10 s/speed 3).
 - Test 2 (lasagne, US units): added minced-meat browning setting, soft add-in mixing setting, packaged items given as grams of content, kosher-to-fine salt check, calibration from a public blog recipe when Cookidoo steps are behind a login, Friend-variant wording made consistent.
 - Gear-neutral principle: nothing about one user's model, accessories or oven is assumed for others; unknown = standard kit, plain oven (conventional and fan side by side), thermometer only as an optional line.
 - Profile questions (model, accessories, oven type) are asked per conversion in one combined message until answered; known answers are never asked again.
 - Closing block: offer Cookidoo form filling when a browser is available, otherwise explain step by step how to enter it by hand.
 - tests/indonesian-testset.md: eight popular Indonesian dishes as test cases (source link, what each tests, checks); sources taken from search results and not yet verified.
-- tests/kitchenaid-testset.md: nine cases for combining the Thermomix with a stand mixer (macarons, buttercream, pastry cream, brioche, pavlova, cheesecake, cookies, pasta, bread). Sources found only for four; the rest still to choose. Expected splits are my own reasoning, not verified. Skill feature "stand mixer as optional appliance" not yet built.
+- tests/kitchenaid-testset.md: nine cases for combining the Thermomix with a stand mixer (macarons, buttercream, pastry cream, brioche, pavlova, cheesecake, cookies, pasta, bread). Sources found only for four; the rest still to choose. Expected splits are my own reasoning, not verified. (The stand mixer as optional appliance was built afterwards: reference/stand-mixer.md.)
 - reference/stand-mixer.md: stand mixer (KitchenAid Artisan/Classic/bowl-lift/Mini and other brands) as optional appliance: profile question, division of labour, tools and speeds, fallback. Capacity numbers from retailer and product pages; check the manual.
 - Test 3 (Swiss meringue buttercream, TM6 + KitchenAid): scale-up of tiny batches, Thermomix-only whip, cooling cue added to stand-mixer.md.
 - reference/hand-blender.md: hand blender (Bamix Cordless Plus facts from the manufacturer page, other brands) as optional appliance; where it beats the Thermomix (tiny batches, pan finish, emulsions); profile question extended.
