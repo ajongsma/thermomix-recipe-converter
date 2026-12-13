@@ -39,11 +39,20 @@ More converted examples are in `tests/`.
 
 ## Install
 
-1. Zip the `thermomix-recipe-converter` folder (the folder itself, with `SKILL.md` and `reference/` inside).
+1. Download the latest [`thermomix-recipe-converter.zip`](https://github.com/ajongsma/thermomix-recipe-converter/releases/latest/download/thermomix-recipe-converter.zip) (older versions are under [Releases](https://github.com/ajongsma/thermomix-recipe-converter/releases)).
 2. In Claude: **Plugins** (or Customize → Skills) → upload the ZIP.
 3. Make sure code execution is enabled in your Claude settings.
 
-Claude Code: copy the `thermomix-recipe-converter` folder into `~/.claude/skills/`.
+Claude Code: unzip it and copy the `thermomix-recipe-converter` folder into `~/.claude/skills/`.
+
+### Publishing a new version
+
+Every pushed tag that starts with `v` (for example `v1.1`) builds the ZIP from the `thermomix-recipe-converter` folder and publishes it as a release (`.github/workflows/release.yml`):
+
+```bash
+git tag v1.1
+git push origin v1.1
+```
 
 Then paste a recipe link and ask, for example: "Convert this for my TM6: https://…".
 
