@@ -60,7 +60,7 @@ thermomix-recipe-converter/
     ├── sensor-and-thermometers.md  core temperatures, Thermomix Sensor and own thermometer
     ├── accessories.md          standard kit vs optional accessories (Friend, peeler, ...)
     ├── cookidoo-chrome.md      filling in the Cookidoo form via Claude in Chrome
-    └── devices/
+    └── models/
         ├── tm7.md
         ├── tm6.md
         └── tm5.md

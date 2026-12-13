@@ -50,9 +50,9 @@ A recipe that someone else could receive (shared, "any model") is written withou
 ### Model-specific profiles
 
 Once the model is known (section 0), read its profile before choosing any setting, mode or temperature:
-- TM7 -> `reference/devices/tm7.md`
-- TM6 -> `reference/devices/tm6.md`
-- TM5 -> `reference/devices/tm5.md`
+- TM7 -> `reference/models/tm7.md`
+- TM6 -> `reference/models/tm6.md`
+- TM5 -> `reference/models/tm5.md`
 
 Read only the file for the chosen model. If it can't be read, say so and keep to the common limits above (max 120°C, no modes beyond Dough/Turbo, no assumptions about Browning or Steaming mode), and tell the user the settings are not checked against their model's profile.
 
