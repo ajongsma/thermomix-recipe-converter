@@ -11,7 +11,7 @@ Use when the user shares a link to a recipe (any website), pastes a recipe or se
 
 - If the user has named their model (TM7, TM6, TM5), use it.
 - If not, check their saved profile/memory for a model and use that without asking.
-- If still unknown, ask (together with the other profile questions in the gear-neutral principle below), at every conversion until answered. If nobody can answer, assume TM7 and say so at the top.
+- If still unknown, ask (together with the other profile questions in the gear-neutral principle below), at every conversion until answered. If nobody can answer, write the "any model" version (last point of this section), which works on every device, and say so at the top. Never default to TM7: its Browning and Steaming steps don't exist on a TM6 or TM5.
 - Take every setting, mode and limit from the chosen model's profile (section 2). Put the model in the recipe title, e.g. "(TM6)".
 - Accessories: assume only the standard kit; the user having one tells nothing about other users. Use the Thermomix Friend, Sensor, peeler or other optional accessories only if the user has them (saved profile or conversation), and never make a recipe depend on one (section 3, `reference/accessories.md`).
 - "Any model" version (e.g. a recipe to share with someone who has another model): use only the limits common to all models – max 120°C (no Browning, no 160°C), no modes beyond Dough/Turbo, steaming at Varoma temperature/speed 1 with a note that the TM7 uses Steaming mode. Put "(TM5/TM6/TM7)" in the title, rate it for the strictest model (TM5), and add the TM5 note from section 6, point 7.
@@ -29,11 +29,13 @@ A recipe that someone else could receive (shared, "any model") is written withou
 1. Fetch the page with the web fetch tool, prompting: "List EXACTLY: title, servings, every ingredient with quantity and unit (grouped by section), every step with times and temperatures, prep/total times. If the page has schema.org Recipe data (JSON-LD), use it."
 2. Short links (share.google, bit.ly etc.) may fail. Find the direct URL with the web search tool (title + site) and fetch that.
 3. If the page is blocked or paywalled, ask the user to paste the text or send a screenshot or photo of the recipe. Never guess ingredients.
-4. If it is already a Cookidoo / Thermomix recipe, say so and offer only an adaptation to the chosen model.
+4. If it is already a Cookidoo / Thermomix recipe, say so and offer only an adaptation to the chosen model. A Thermomix recipe from a blog or another site is not tested by Vorwerk: check every setting against the model profile anyway (a test source ran the butterfly at 110°C, above its 100°C limit) and correct what breaks a limit.
 5. Decline recipes whose purpose is infusing drugs (e.g. THC edibles) – offer a plain version instead.
 6. Before converting, search for an existing Cookidoo recipe for the same or a very similar dish (e.g. "cookidoo <dish>"). Cookidoo recipes are tested, so (a) if one is nearly identical, point the user to it instead of making an untested version, and (b) otherwise borrow its times, temperatures, speeds and order of work as calibration. Never copy its text; only use it to check settings. If Cookidoo's steps are not readable without a login, a public Thermomix recipe of the same dish (e.g. a blog) can be used the same way, as calibration only.
 7. Other inputs: a photo or screenshot (e.g. of a cookbook page), a PDF or pasted text can be read directly (look at the image or PDF; if a number or word is illegible, ask instead of guessing). For a social video (TikTok, Instagram, YouTube) ask for the caption, description or transcript; don't guess from the title.
-8. Cookidoo's own "Import recipe" (My Recipes -> Created Recipes -> "+" -> Import recipe) may work for the user's country and the source site, and detects ingredients and settings automatically. If the user mentions it, or the source is a recipe-community site, mention it once as an option. Imported settings are not checked against the limits in this skill, so offer to review the result (the user pastes it). Availability differs per country and site and was not verified for all of them.
+8. Recipes written for another appliance (pressure cooker / Instant Pot, slow cooker, air fryer): use the source's stovetop or oven alternative if it gives one. If not, convert from the method, not the appliance time: high pressure 30 min is roughly 1.5-2 h of simmering; slow cooker 6-8 h on low is roughly 1.5-2.5 h at 100°C/🔄/speed 1 for stews. Say plainly that these times are estimates and cue doneness (meat falls apart, sauce reduced).
+9. Source errors: when an amount has no unit ("300 boneless chicken") or the list and the method disagree, use the context or the method, state the assumption in one line ("300 g assumed"), and ask only if the context does not settle it.
+10. Cookidoo's own "Import recipe" (My Recipes -> Created Recipes -> "+" -> Import recipe) may work for the user's country and the source site, and detects ingredients and settings automatically. If the user mentions it, or the source is a recipe-community site, mention it once as an option. Imported settings are not checked against the limits in this skill, so offer to review the result (the user pastes it). Availability differs per country and site and was not verified for all of them.
 
 ## 2. Device profiles (Vorwerk manuals and support pages)
 
@@ -75,7 +77,9 @@ Converting to the bowl's weights is always the first step; convert to imperial o
 
 **Ingredients**
 - Ingredient order = order of use.
-- If the bowl would hold more than 2.2 l (or more than approx. 1.5 kg yeast dough), scale down or split into batches and say so plainly.
+- If the bowl would hold more than 2.2 l (or more than approx. 1.5 kg yeast dough), scale down or split into batches and say so plainly. Count everything that is in the bowl at the fullest moment, including cream or butter stirred in at the end.
+- Large liquid volumes (stock from a whole chicken or bones in 3 l water, big soup pots): make a concentrated stock with less water in the bowl and add hot water when serving, cook the bird or bones in a pot outside the Thermomix, or halve the recipe. Say which you chose.
+- Long cooking: split times above 99 min into two steps (the manual timer goes to 99 min on the TM5; check your model), and keep the measuring cup out or the basket on the lid when the sauce must reduce.
 
 **Order of work in the bowl** (less washing): dry/hard things to grind -> set aside -> aromatics -> sauté -> cook -> blend.
 
@@ -87,6 +91,7 @@ Converting to the bowl's weights is always the first step; convert to imperial o
 
 **Combine and parallelise** – a traditional recipe often needs fewer Thermomix steps:
 - Look for parallel cooking: rice, potatoes or vegetables in the basket or Varoma while the sauce, soup or stock cooks in the bowl (mind the water and the limits in section 2).
+- A step outside the Thermomix (frying mushrooms, boiling noodles, toasting nuts in a pan) fits inside a long cook in the bowl: put it right after the step that starts the cook, marked "Outside the Thermomix: meanwhile ...".
 - Ingredients that go in together share one add step ("Add the cream cheese, yogurt and sugar."), weighed one after another with tare, instead of one step per ingredient (add-step rules: section 6, point 5).
 - Merge steps when the result is the same (e.g. chop and sauté aromatics straight after each other without emptying the bowl).
 
@@ -104,10 +109,10 @@ Converting to the bowl's weights is always the first step; convert to imperial o
 - onion 3-6 s/speed 5 (more onion = longer); garlic: 1 clove 2 s/speed 8, 25-70 g 3 s/speed 5; carrot 3-7 s/speed 5 depending on amount; celery, mushrooms in pieces: approx. 3-5 s/speed 4-5 (not in the Vorwerk table – check the result); cabbage: fine 6-8 s/speed 5, coarse 2-4 s/speed 5; pesto: 10-20 s/speed 7-8
 - parmesan: 50-70 g 10 s/speed 10, 100-250 g 12-20 s/speed 10; icing sugar (from granulated, 100-200 g per batch): 11-20 s/speed 10; nuts: chop coarse 3-7 s/speed 4-6 (walnut/pecan speed 4, peanut/cashew 5, almond/hazelnut 6), grind fine 4-10 s/speed 6-7 – not speed 10, that gives paste
 - sauté onion: 3-8 min/120°C/speed 1, measuring cup out
-- searing meat: TM7 – Browning Intense, max 300-400 g at a time; TM6/TM5 – 5-8 min/120°C/🔄/speed 1, cup out, smaller batches, less browning than a pan
+- searing meat: TM7 – Browning Intense, max 300-400 g at a time (more mince = two batches, set the first aside); TM6/TM5 – 5-8 min/120°C/🔄/speed 1, cup out, smaller batches, less browning than a pan. In a Created Recipe write the TM7 Browning step as a manual setting (120°C) with "or Browning mode (Intense)" in the step text, because Created Recipes may not offer the mode (section 6, point 6)
 - soup: 20-25 min/100°C/speed 1; cream soup: 1 min/speed 5->10 gradually
 - stew: 30-60 min/100°C/🔄/speed 1 (TM7/TM6 also Slow cook)
-- risotto: 2 min/120°C/🔄/speed 1, then 15-17 min/100°C/🔄/speed 1, basket on the lid
+- risotto: 2 min/120°C/🔄/speed 1, then 15-17 min/100°C/🔄/speed 1, basket on the lid. A pan risotto loses much more stock to evaporation than the closed bowl: use about 3 parts stock to 1 part rice by weight (e.g. 250 g rice, 750 g stock) instead of the pan amount, and say so
 - pasta: 1.5 l water, max 300-400 g, package time +1-2 min/100°C/🔄/speed 1
 - rice/grains: basket, 1-1.2 l water, 15-20 min/100°C/speed 4 (TM7/TM6: Rice cooker mode)
 - béchamel/custard: 7-10 min/90°C/speed 3-4
@@ -154,7 +159,7 @@ Format: verdict with stars and model, 4-5 points (✅/⚠️/❌), one-sentence 
 
 - one unit system throughout (section 3), device limits in the same units
 - cups/spoons converted per ingredient with the right cup size (US 237 ml vs metric 250 ml), small amounts left as spoons
-- bowl contents max 2.2 l (approx. 74 fl oz) at every step
+- bowl contents max 2.2 l (approx. 74 fl oz) at every step, including what is stirred in at the end
 - temperatures only from the model's profile: above 120°C only TM7 in Browning (oil max 100 ml); Varoma as a temperature only TM6/TM5
 - with heating max speed 6; butterfly max speed 4 and 100°C; basket max 100°C; no Turbo above 60°C
 - only modes the model has (TM5: Dough and Turbo only)
@@ -174,10 +179,12 @@ Format: verdict with stars and model, 4-5 points (✅/⚠️/❌), one-sentence 
 - tips contain the first-run notes (section 6, point 7)
 - local ingredient names used where source and user's region differ (`reference/ingredient-names.md`)
 - "any model" version: only limits common to all models, title lists all three
+- recipes for a pressure cooker, slow cooker or air fryer: times converted from the method and marked as estimates
+- a Thermomix source's settings checked against the model profile, not copied
 
 ## 6. Answer format – for the Cookidoo form
 
-Cookidoo's own "Import recipe" (section 1, step 8) is not reliable for every site and country, so the default is to enter the Created Recipe by hand: My Recipes -> Created Recipes -> "+" -> Create recipe. Layout:
+Cookidoo's own "Import recipe" (section 1, step 10) is not reliable for every site and country, so the default is to enter the Created Recipe by hand: My Recipes -> Created Recipes -> "+" -> Create recipe. Layout:
 
 1. Rating (section 4).
 2. Title with model, Servings, Prep time, Total time – separate lines. Source link.
@@ -196,7 +203,7 @@ Cookidoo's own "Import recipe" (section 1, step 8) is not reliable for every sit
    - copyright: this is someone else's recipe. Keep it private in Created Recipes for your own use and don't share or publish it or its photos without the author's permission (Cookidoo's own help says uploading recipes from third-party sources without permission is copyright infringement); upload only your own photos;
    - for TM5: Created Recipes won't show on the device screen – cook from the phone, setting parameters by hand.
 
-Created Recipes on the device need a TM6/TM7 with software 3.0+. If the user has Claude in Chrome, offer to fill in the Cookidoo form in their browser, but only after the user has seen and approved the finished recipe.
+Created Recipes on the device need a TM6/TM7 with software 3.0+. Getting the recipe into Cookidoo (by hand or via the browser) is handled once, in section 7.
 
 ## 7. Closing the answer: getting the recipe into Cookidoo
 

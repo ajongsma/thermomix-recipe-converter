@@ -62,6 +62,24 @@ Used by the thermomix-recipe-converter skill (SKILL.md, section 3). Read this wh
 | red pepper flakes | chilivlokken |
 | cayenne | cayennepeper |
 
+## Indonesian and Southeast Asian (sold in NL in supermarkets and toko's)
+| Source term | Use |
+|---|---|
+| lemongrass, sereh | citroengras (sereh) |
+| galangal, laos | laos (fresh or ground; 1 tsp ground for about 20 g fresh) |
+| kaffir lime leaves, makrut lime leaves | djeroek poeroet-blaadjes / limoenblaadjes |
+| salam leaves, Indonesian bay leaves | salamblad (daun salam); not the same as laurier – leave out rather than replace |
+| candlenut, kemiri | kemirinoten (substitute macadamia, only if asked) |
+| shrimp paste, belacan, terasi | trassi |
+| kecap manis, sweet soy sauce | ketjap manis |
+| fresh turmeric, kunyit | verse kurkuma (koenjit) |
+| tamarind paste | tamarinde (asem) |
+| tempeh | tempé |
+| sambal oelek | sambal oelek |
+| fried shallots, bawang goreng | gebakken uitjes |
+| prawn crackers, krupuk | kroepoek |
+| palm sugar, coconut sugar, gula jawa | gula djawa / kokosbloesemsuiker |
+
 ## Words that mean different things
 - biscuit: US = zacht, hartig broodje (scone-achtig); UK = koekje.
 - chips: US = chips (zakje); UK = frites.

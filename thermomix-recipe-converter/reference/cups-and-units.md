@@ -31,6 +31,7 @@ Step 2: convert by ingredient, never by volume alone. Per US cup (237 ml):
 | Oil | 218 | 13.5 |
 | Honey, syrup | 340 | 21 |
 | Rice (uncooked, long grain) | 185 | – |
+| Risotto rice (arborio, uncooked) | approx. 200 (own estimate) | – |
 | Rolled oats | 90 | – |
 | Cocoa powder | 85-90 | – |
 | Chopped nuts | 120-130 | – |
@@ -51,5 +52,6 @@ Step 3: rounding and small amounts
 - Whole items stay whole + approx. weight (medium onion approx. 100 g, garlic clove approx. 5 g).
 - Ounces: weight oz (1 oz = 28.35 g) is not fluid oz (1 fl oz = 29.6 ml). Check from context whether a liquid or a solid is meant.
 - Cans and packs ("a 14 oz can") -> convert to the nearest regional size and keep the original in brackets.
+- Odd imperial numbers are often converted from metric (13.53 fl oz = 400 ml, 17.6 fl oz = 500 ml, 35 oz = 1 kg, 28 oz = 800 g can). Convert back and round to the metric original instead of keeping the odd value.
 
 Converting to the bowl's weights is always the first step; convert to imperial only at the end, if imperial was chosen.
