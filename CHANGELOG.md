@@ -1,5 +1,15 @@
 # Changelog (this fork)
 
+## v1.2 (2026-12-13)
+
+Skill:
+- Typical settings for fresh egg pasta dough and for meat paste (bakso, fish balls, sausage meat), both marked as own estimates; cold water for long-rise pizza dough.
+- Eggs given by weight or volume in the source are weighed, not counted; 1-2 g amounts (fresh yeast) get a spoon equivalent or a precise kitchen scale.
+- A source that shows an updated method next to the original: follow the current one, mention the other once.
+
+Tests:
+- Remaining open cases run on paper: bakso with home-made meatballs (Indonesian set), brioche, cheesecake, fresh pasta and a large pizza batch (KitchenAid set). Both test sets are now complete on paper; nothing has been cooked yet.
+
 ## v1.1 (2026-12-13)
 
 Skill:
