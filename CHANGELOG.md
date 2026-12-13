@@ -1,5 +1,9 @@
 # Changelog (this fork)
 
+## v1.2.1 (2026-12-14)
+
+- Fix: the rule for counted and spooned items in SKILL.md section 6 was split in two by the v1.2 egg-weight exception; the sentence is whole again.
+
 ## v1.2 (2026-12-13)
 
 Skill:
