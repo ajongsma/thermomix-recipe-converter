@@ -45,6 +45,8 @@ More converted examples are in `tests/`.
 
 Claude Code: unzip it and copy the `thermomix-recipe-converter` folder into `~/.claude/skills/`.
 
+Then paste a recipe link and ask, for example: "Convert this for my TM6: https://…".
+
 ### Publishing a new version
 
 Every pushed tag that starts with `v` (for example `v1.1`) builds the ZIP from the `thermomix-recipe-converter` folder and publishes it as a release (`.github/workflows/release.yml`):
@@ -53,8 +55,6 @@ Every pushed tag that starts with `v` (for example `v1.1`) builds the ZIP from t
 git tag v1.1
 git push origin v1.1
 ```
-
-Then paste a recipe link and ask, for example: "Convert this for my TM6: https://…".
 
 ## Structure
 
