@@ -1,4 +1,4 @@
-# Builds the skill ZIP and publishes it as a GitHub release
+# Builds the skill ZIP and the plugin ZIP and publishes them as a GitHub release
 # whenever a version tag such as v1.0 or v1.1 is pushed.
 name: Release
 
@@ -16,15 +16,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Zip the skill folder itself (SKILL.md and reference/ inside),
-      # which is the layout Claude expects on upload.
-      - name: Build ZIP
-        run: zip -r thermomix-recipe-converter.zip thermomix-recipe-converter -x "*.DS_Store"
+      # Both ZIPs are made from the thermomix-recipe-converter folder. The version in
+      # plugin.json comes from the tag. The script fails, and so does the release,
+      # if a reference file is missing from either ZIP.
+      - name: Build and check ZIPs
+        run: python3 scripts/build_zips.py "$GITHUB_REF_NAME" --out dist
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" thermomix-recipe-converter.zip \
+          gh release create "$GITHUB_REF_NAME" \
+            dist/thermomix-recipe-converter.zip \
+            dist/thermomix-recipe-converter-plugin.zip \
             --title "$GITHUB_REF_NAME" \
             --generate-notes

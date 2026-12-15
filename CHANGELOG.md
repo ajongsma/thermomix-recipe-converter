@@ -1,5 +1,19 @@
 # Changelog (this fork)
 
+## v1.2.2 (2026-12-15)
+
+Installation:
+- Fix: an installed copy held only `SKILL.md`, without the 12 files in `reference/`. The release ZIP was complete; the files were most likely lost when Claude converted the uploaded skill to a plugin. Releases now also include `thermomix-recipe-converter-plugin.zip`, which already has the plugin layout.
+- `scripts/build_zips.py` builds both ZIPs from the one source folder, takes the version from the tag and fails if a reference file is missing.
+- SKILL.md reads reference files only from its own folder, reports an incomplete installation once, and holds the key limits per model itself.
+
+Skill (rules from filling in real Cookidoo recipes):
+- Title: no model such as "(TM6)" in the Cookidoo title; the chat answer still names it. No photos.
+- Steps: no period before a setting or at the end of an add step; every action names what it works on; scale labels are worded so the step reads as one sentence, with the amount only in the device field.
+- Tips: fixed plain-text layout (topic line with a colon, text below, blank line between topics), source as "Site – Title (URL)", no bold. The copyright warning moved from the tips to the chat answer.
+- Default model: TM6 when the user names no other model and none is saved; the model is no longer asked. The "any model" version is only written on request or for someone whose model is unknown.
+- Saving: the final "Done" stays with the user by default, but Claude may click it when explicitly asked.
+
 ## v1.2.1 (2026-12-14)
 
 - Fix: the rule for counted and spooned items in SKILL.md section 6 was split in two by the v1.2 egg-weight exception; the sentence is whole again.

@@ -39,17 +39,36 @@ More converted examples are in `tests/`.
 
 ## Install
 
-1. Download the latest [`thermomix-recipe-converter.zip`](https://github.com/ajongsma/thermomix-recipe-converter/releases/latest/download/thermomix-recipe-converter.zip) (older versions are under [Releases](https://github.com/ajongsma/thermomix-recipe-converter/releases)).
-2. In Claude: **Plugins** (or Customize → Skills) → upload the ZIP.
-3. Make sure code execution is enabled in your Claude settings.
+Each [release](https://github.com/ajongsma/thermomix-recipe-converter/releases) has two ZIPs with the same skill in a different layout:
 
-Claude Code: unzip it and copy the `thermomix-recipe-converter` folder into `~/.claude/skills/`.
+| ZIP | Use it for |
+|---|---|
+| [`thermomix-recipe-converter-plugin.zip`](https://github.com/ajongsma/thermomix-recipe-converter/releases/latest/download/thermomix-recipe-converter-plugin.zip) | Uploading under **Plugins** in Claude (recommended) |
+| [`thermomix-recipe-converter.zip`](https://github.com/ajongsma/thermomix-recipe-converter/releases/latest/download/thermomix-recipe-converter.zip) | Copying the skill folder by hand, for example into Claude Code |
+
+**Claude app:** remove an older version first, then go to **Plugins** and upload `thermomix-recipe-converter-plugin.zip`. Make sure code execution is enabled in your Claude settings. Don't upload the skill ZIP there: in one installation, Claude had converted the uploaded skill to a plugin and the result held only `SKILL.md`, without `reference/`.
+
+**Claude Code:** unzip `thermomix-recipe-converter.zip` and copy the `thermomix-recipe-converter` folder into `~/.claude/skills/`.
+
+### Check that the installation is complete
+
+The skill needs the 12 files in `reference/`. Ask Claude in a new chat:
+
+> List the files in the reference folder of the installed thermomix-recipe-converter skill. Look only in the skill's own folder.
+
+You should see nine files plus `tm5.md`, `tm6.md` and `tm7.md` in `tm-models/`. If they are missing, the skill still works with basic limits and says at the top of its answer that the installation is incomplete. Remove it and install the plugin ZIP again.
 
 Then paste a recipe link and ask, for example: "Convert this for my TM6: https://…".
 
 ### Publishing a new version
 
-Every pushed tag that starts with `v` (for example `v1.1`) builds the ZIP from the `thermomix-recipe-converter` folder and publishes it as a release (`.github/workflows/release.yml`):
+Every pushed tag that starts with `v` (for example `v1.1`) builds both ZIPs from the `thermomix-recipe-converter` folder and publishes them as a release (`.github/workflows/release.yml`). The version in `plugin.json` comes from the tag. The release fails if a reference file is missing from either ZIP.
+
+Build and check the ZIPs locally first (they go to `dist/`, which is not committed):
+
+```bash
+python3 scripts/build_zips.py v1.1
+```
 
 ```bash
 git tag v1.1
@@ -75,6 +94,7 @@ thermomix-recipe-converter/
         ├── tm7.md
         ├── tm6.md
         └── tm5.md
+scripts/build_zips.py           builds and checks the skill ZIP and the plugin ZIP
 tests/                          converted test recipes and test sets with findings
 ```
 
@@ -86,7 +106,7 @@ Only the files needed for the request are read: the profile of the chosen model,
 - Cups and spoons converted per ingredient, with US (237 ml) vs metric (250 ml) cups, instead of one rough range.
 - Settings checked against the Vorwerk cooking tables (Dutch/Belgian edition, 2021): corrected nuts, cabbage, icing sugar, garlic, and per-food steaming times.
 - New steps: look for a tested Cookidoo recipe of the same dish first, parallel cooking with basket/Varoma, scaling rules, first-run and safety notes, private-recipe reminder, optional "Outside the Thermomix" summary and shopping list.
-- Model is taken from the user's saved profile when known instead of asking each time.
+- Default model is the TM6. Another model is used when the user names it or it is in their saved profile.
 - Inputs: photos, screenshots and PDFs; fallback when a page is blocked. Mentions Cookidoo's own "Import recipe" as an option instead of claiming it never works.
 - "Any model" version that stays within the limits common to TM5, TM6 and TM7.
 - Regional ingredient names (US/UK to Dutch/Belgian) in `reference/ingredient-names.md`.

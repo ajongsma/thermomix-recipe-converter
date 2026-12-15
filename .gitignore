@@ -2,3 +2,4 @@ _Zip/
 Claude skill/
 *.zip
 .DS_Store
+dist/

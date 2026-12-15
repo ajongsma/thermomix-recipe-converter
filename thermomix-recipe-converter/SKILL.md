@@ -7,20 +7,26 @@ description: Converts a recipe from any URL, pasted text, photo, screenshot or P
 
 Use when the user shares a link to a recipe (any website), pastes a recipe or sends a photo, screenshot or PDF of one, and wants a Thermomix version. Answer in the user's language; translate ingredient names and steps into it.
 
+## Reference files: only from this skill's own folder
+
+- Read the `reference/` files only from the folder this SKILL.md was loaded from. Never look for them elsewhere: not in iCloud, a project folder, a download or another copy. Those may be a different version, and they don't exist on other computers.
+- Before the first conversion in a chat, check that `reference/` is readable by opening the profile of the chosen model (section 2). If `reference/` is missing, say once, at the top of the answer, that the installation is incomplete and that the plugin must be reinstalled (with `thermomix-recipe-converter-plugin.zip` from the GitHub releases page). Then continue with the fallback rule given at each file ("If the file can't be read...") and the key limits in section 2. Don't repeat the message for each file.
+
 ## 0. Device model
 
 - If the user has named their model (TM7, TM6, TM5), use it.
 - If not, check their saved profile/memory for a model and use that without asking.
-- If still unknown, ask (together with the other profile questions in the gear-neutral principle below), at every conversion until answered. If nobody can answer, write the "any model" version (last point of this section), which works on every device, and say so at the top. Never default to TM7: its Browning and Steaming steps don't exist on a TM6 or TM5.
-- Take every setting, mode and limit from the chosen model's profile (section 2). Put the model in the recipe title, e.g. "(TM6)".
+- If still unknown, use the **default model: TM6**. Don't ask for the model; say in one line at the top that the recipe is for the TM6 and that the user can name another model. Never default to TM7: its Browning and Steaming steps don't exist on a TM6 or TM5.
+- Use the "any model" version (last point of this section) only when the user asks for it or the recipe is meant for someone whose model is unknown.
+- Take every setting, mode and limit from the chosen model's profile (section 2). Name the model in the chat answer (e.g. in the rating), but never in the Cookidoo title: no "(TM6)". The device is already listed there under "Devices & accessories".
 - Accessories: assume only the standard kit; the user having one tells nothing about other users. Use the Thermomix Friend, Sensor, peeler or other optional accessories only if the user has them (saved profile or conversation), and never make a recipe depend on one (section 3, `reference/accessories.md`).
-- "Any model" version (e.g. a recipe to share with someone who has another model): use only the limits common to all models – max 120°C (no Browning, no 160°C), no modes beyond Dough/Turbo, steaming at Varoma temperature/speed 1 with a note that the TM7 uses Steaming mode. Put "(TM5/TM6/TM7)" in the title, rate it for the strictest model (TM5), and add the TM5 note from section 6, point 7.
+- "Any model" version (e.g. a recipe to share with someone who has another model): use only the limits common to all models – max 120°C (no Browning, no 160°C), no modes beyond Dough/Turbo, steaming at Varoma temperature/speed 1 with a note that the TM7 uses Steaming mode. Say "TM5/TM6/TM7" in the chat answer (not in the Cookidoo title), rate it for the strictest model (TM5), and add the TM5 note from section 6, point 7.
 
-**Gear-neutral principle.** Users differ: model (TM5/TM6/TM7), optional accessories (Friend, Sensor, blade cover and peeler, own thermometer) and oven type (conventional, fan, combi microwave). Never assume any of it, and never copy what one user owns into another user's recipe. Only what the user says, or what is in their saved profile, counts as known. Everything else is unknown, and then:
+**Gear-neutral principle.** Users differ: model (TM5/TM6/TM7), optional accessories (Friend, Sensor, blade cover and peeler, own thermometer) and oven type (conventional, fan, combi microwave). Apart from the default model (TM6, section 0), never assume any of it, and never copy what one user owns into another user's recipe. Only what the user says, or what is in their saved profile, counts as known. Everything else is unknown, and then:
 - the recipe works with the standard kit, the model's own profile and a plain oven (conventional and fan values side by side);
 - an optional accessory appears at most as one short, clearly optional tip line ("With a Thermomix Friend you could..."), never as a step the recipe needs;
-- **profile questions per conversion, until known:** at the start of each conversion, check what is known (saved profile or earlier in the conversation). For every item still unknown, ask in ONE short combined message, before converting: (1) model (TM5/TM6/TM7), (2) which optional accessories and appliances they have (Thermomix Friend, Sensor, blade cover and peeler, own thermometer, stand mixer such as a KitchenAid, hand blender such as a Bamix, with model if known, or none), (3) oven type (conventional, fan, combi microwave) when the recipe has an oven step. Offer easy answers ("TM6, geen accessoires, heteluchtoven"). Items already known are not asked again. As soon as an answer is known, never ask it again; "none" is also an answer. Say in one line that the answer is kept for later conversions if the app has a memory or saved profile; otherwise the user may be asked again in a new chat.
-- if the user does not answer, convert anyway on the safe defaults above (model as in section 0, standard kit, plain oven values side by side) and say so at the top; ask again at the next conversion.
+- **profile questions per conversion, until known:** at the start of each conversion, check what is known (saved profile or earlier in the conversation). For every item still unknown, ask in ONE short combined message, before converting: (1) which optional accessories and appliances they have (Thermomix Friend, Sensor, blade cover and peeler, own thermometer, stand mixer such as a KitchenAid, hand blender such as a Bamix, with model if known, or none), (2) oven type (conventional, fan, combi microwave) when the recipe has an oven step. The model is not a question: it is TM6 unless the user says otherwise (section 0). Offer easy answers ("geen accessoires, heteluchtoven"). Items already known are not asked again. As soon as an answer is known, never ask it again; "none" is also an answer. Say in one line that the answer is kept for later conversions if the app has a memory or saved profile; otherwise the user may be asked again in a new chat.
+- if the user does not answer, convert anyway on the safe defaults above (TM6, standard kit, plain oven values side by side) and say so at the top; ask again at the next conversion.
 - use an accessory only after the user says they have it, and even then never make the recipe depend on it.
 A recipe that someone else could receive (shared, "any model") is written without any accessory.
 
@@ -50,6 +56,17 @@ A recipe that someone else could receive (shared, "any model") is written withou
 - Scale: 1-3000 g, works at low speeds.
 - Steam venting: Vorwerk has published a safety notice about ingredients floating up, compacting and blocking steam from escaping. For thick, light or foamy mixtures (e.g. leafy greens, large amounts of dough pieces, thick purees), keep quantities moderate, stay near the device and don't leave it running unattended. Check the current Vorwerk notice for the exact guidance – not verified here.
 
+### Key limits per model (short version of `reference/tm-models/`)
+
+| | TM5 | TM6 | TM7 |
+|---|---|---|---|
+| Manual temperature | 37-120°C plus Varoma | 37-120°C plus Varoma | 37-120°C; Varoma is not a temperature |
+| 160°C | never | only in Cookidoo Guided Cooking, never in own recipes | only in Browning mode (Gentle/Intense), lid closed, max 100 ml oil |
+| Steaming | Varoma temperature, speed 1-2 | Varoma temperature, usually speed 1-2, max speed 6 | Steaming mode, max speed 5 |
+| Modes | only Dough and Turbo | no Open cooking, no Browning; High temperature and Sugar stages only in Guided Cooking | Open cooking: max 100°C, no blade, no lid; Sugar stages only in Guided Cooking |
+| Lid | – | – | locks only above speed 2; never lift it above speed 2 |
+| Created Recipes | not on the device screen: cook from the phone | on the device (software 3.0+) | on the device |
+
 ### Model-specific profiles
 
 Once the model is known (section 0), read its profile before choosing any setting, mode or temperature:
@@ -57,7 +74,7 @@ Once the model is known (section 0), read its profile before choosing any settin
 - TM6 -> `reference/tm-models/tm6.md`
 - TM5 -> `reference/tm-models/tm5.md`
 
-Read only the file for the chosen model. If it can't be read, say so and keep to the common limits above (max 120°C, no modes beyond Dough/Turbo, no assumptions about Browning or Steaming mode), and tell the user the settings are not checked against their model's profile.
+Read only the file for the chosen model. If it can't be read, use the common limits and the key limits table above, use no other modes than the table names for that model, and tell the user the settings are checked against the short limits only, not the full profile.
 
 ## 3. Conversion rules
 
@@ -93,7 +110,7 @@ Converting to the bowl's weights is always the first step; convert to imperial o
 **Combine and parallelise** – a traditional recipe often needs fewer Thermomix steps:
 - Look for parallel cooking: rice, potatoes or vegetables in the basket or Varoma while the sauce, soup or stock cooks in the bowl (mind the water and the limits in section 2).
 - A step outside the Thermomix (frying mushrooms, boiling noodles, toasting nuts in a pan) fits inside a long cook in the bowl: put it right after the step that starts the cook, marked "Outside the Thermomix: meanwhile ...".
-- Ingredients that go in together share one add step ("Add the cream cheese, yogurt and sugar."), weighed one after another with tare, instead of one step per ingredient (add-step rules: section 6, point 5).
+- Ingredients that go in together share one add step ("Add the cream cheese, yogurt and sugar"), weighed one after another with tare, instead of one step per ingredient (add-step rules: section 6, point 5).
 - Merge steps when the result is the same (e.g. chop and sauté aromatics straight after each other without emptying the bowl).
 
 **Scaling (halving, doubling, other servings)**
@@ -142,7 +159,7 @@ Converting to the bowl's weights is always the first step; convert to imperial o
 
 **Optional accessories (Friend, blade cover and peeler, Sensor, TM7 attachments)** – read `reference/accessories.md` (same folder as this file) when a recipe could use one or the user mentions one. If the user has the blade cover and peeler, peeling, slow-cook and sous-vide steps follow section 5 of that file. For a Friend variant, borrow settings from a similar Cookidoo recipe found with the filter "Thermomix Friend". Not everyone has them: the main recipe always works with the standard kit, optional steps are marked "(optional: ...)" with an alternative, and for a user who has a Thermomix Friend a variant is offered in one line in the tips when it would clearly help, and written only if the user says yes (or asks for it). If the file can't be read, use the standard kit only and don't mention optional accessories.
 
-**Own words** – rewrite steps from scratch, don't copy the author's prose. Always link the source. Never use other people's photos.
+**Own words** – rewrite steps from scratch, don't copy the author's prose. Always link the source. Don't add photos to the Created Recipe, not even the source's.
 
 ## 4. Rating: how well does it suit the Thermomix?
 
@@ -179,9 +196,12 @@ Format: verdict with stars and model, 4-5 points (✅/⚠️/❌), one-sentence 
 - salt: coarse (kosher) salt in the source converted for fine salt, and the assumption stated
 - no "measure everything first" step: every ingredient is weighed in the bowl when it is needed
 - after scaling: tips, times and capacity re-checked
-- tips contain the first-run notes (section 6, point 7)
+- Cookidoo title without the model; no photos
+- step text: no period before a setting or at the end of an add step; every action names what it works on; scale labels read as one correct sentence
+- tips in the layout of section 6, point 7: topic lines with a colon, "Site – Title (URL)" as source, the first-run note, no copyright paragraph, no bold
+- copyright warning given in the chat answer
 - local ingredient names used where source and user's region differ (`reference/ingredient-names.md`)
-- "any model" version: only limits common to all models, title lists all three
+- "any model" version: only limits common to all models; the chat answer names all three
 - recipes for a pressure cooker, slow cooker or air fryer: times converted from the method and marked as estimates
 - a Thermomix source's settings checked against the model profile, not copied
 
@@ -190,21 +210,41 @@ Format: verdict with stars and model, 4-5 points (✅/⚠️/❌), one-sentence 
 Cookidoo's own "Import recipe" (section 1, step 11) is not reliable for every site and country, so the default is to enter the Created Recipe by hand: My Recipes -> Created Recipes -> "+" -> Create recipe. Layout:
 
 1. Rating (section 4).
-2. Title with model, Servings, Prep time, Total time – separate lines. Source link.
+2. Title (without the model – this is the Cookidoo title), Servings, Prep time, Total time – separate lines. Source link.
 3. A short line "Outside the Thermomix:" listing anything that needs a pan, oven, microwave or grill (with oven type, temperature and tin size from `reference/oven-and-pans.md`), so the user knows up front. Leave it out if nothing is needed.
 4. Ingredients in a code block, one per line (each line = one field), in the units chosen in section 3. Optional, only if asked: a separate shopping list of what the user probably still needs to buy.
 5. Steps come in two kinds – never mix them in one step:
-   - **Add step**: only puts ingredients into the bowl (or Varoma/basket), with the text "Add" + ingredient names WITHOUT amounts, e.g. "Add the butter." / "Add the cream cheese, Greek yogurt and sugar." (for Varoma/basket: "Add to the Varoma …"). Each name is a scale tag whose "ingredient at weighing step" field holds the name only ("butter") and whose "ingredient in TM device" field holds amount + name ("45 g butter") – the device shows the latter on the scale. Do NOT write amounts in the step text – the amount is shown by the scale linked to the ingredient (the Cookidoo ingredient tag). Give the amount only in the line below the step: "-> scale: 45 g butter" (for a split ingredient, only the part used). No settings.
-   - **Action step**: runs the Thermomix (chop, cook, blend...), e.g. "Melt." -> "-> 2 min / 50°C / speed 2". No new ingredients.
+   - **Add step**: only puts ingredients into the bowl (or Varoma/basket), with the text "Add" + ingredient names WITHOUT amounts, e.g. "Add the butter" / "Add the cream cheese, Greek yogurt and sugar" (for Varoma/basket: "Add to the Varoma …"). No period at the end. Each ingredient is a scale tag with two fields. "Ingredient at weighing step" is the label shown in the sentence: no amount, worded so the whole step reads as one correct sentence, including the article, comma, "and" or closing word where needed (Dutch: "Voeg" + "de slagroom," + "de suiker en" + "de vanillesuiker toe"). "Ingredient in TM device" holds amount + name ("45 g butter") – the device shows this on the scale, and it is the only field with the amount. Do NOT write amounts in the step text – the amount is shown by the scale linked to the ingredient (the Cookidoo ingredient tag). Give the amount only in the line below the step: "-> scale: 45 g butter" (for a split ingredient, only the part used). No settings.
+   - **Action step**: runs the Thermomix (chop, cook, blend...), e.g. "Melt the butter" -> "-> 2 min / 50°C / speed 2". No new ingredients. No period between the text and the setting: "Hak de chocolade fijn 10 sec/snelheid 8", not "Hak de chocolade fijn. 10 sec/snelheid 8". Always name what the action works on: "Hak de chocolade fijn", "Los de gelatine op", "Klop de slagroom lobbig", not "Hak fijn" or "Los op".
    - **Items you count or can't weigh** (eggs, a pinch, spoon amounts under approx. 5 g) still go in an add step, but the line below says "-> no weighing: 2 eggs" or "-> by spoon: 1 tsp baking soda". Exception: when the source gives eggs by weight or volume ("208 g eggs", "1/2 cup eggs"), beat them and weigh them on the scale like any other ingredient. Amounts of 1-2 g that matter (fresh yeast in pizza dough) are too small for the bowl's scale: give the spoon equivalent the source offers, or a precise kitchen scale if the user has one. When a weighed and a counted or spooned ingredient are added together, give the weighed amount first: "-> scale: 250 g flour; then by spoon: 1 tsp baking soda, 1/4 tsp salt". Packaged items (jar, tin, tub, "1 lb") go in as grams of the content, with the usual local pack size mentioned in the tips.
-   Example: 1. Add the butter. (scale: 45 g butter) 2. Melt. (2 min/50°C/speed 2) 3. Add the digestive biscuits. (scale: 180 g digestive biscuits) 4. Grind to wet sand. (10 s/speed 8). Several ingredients added together may share one add step. Steps outside the device start with "Outside the Thermomix:". Step text in `code` for copying, followed by "-> scale: ...", "-> time / temperature / [🔄] / speed N" or "-> no settings".
-   - No exceptions to separate steps. Don't carry over the stand-mixer technique "add one at a time while mixing" (eggs, flour in batches): eggs get their own add step ("Add the eggs."), then a mixing step (e.g. 30 sec/speed 4). The lid opening is only for pouring liquids in a thin stream (e.g. oil for mayonnaise) or small additions at low speed – never for cracking eggs. The lid can't be removed while the blade is running.
+   Example: 1. Add the butter (scale: 45 g butter) 2. Melt the butter (2 min/50°C/speed 2) 3. Add the digestive biscuits (scale: 180 g digestive biscuits) 4. Grind the biscuits to wet sand (10 s/speed 8). Several ingredients added together may share one add step. Steps outside the device start with "Outside the Thermomix:". Step text in `code` for copying, followed by "-> scale: ...", "-> time / temperature / [🔄] / speed N" or "-> no settings".
+   - No exceptions to separate steps. Don't carry over the stand-mixer technique "add one at a time while mixing" (eggs, flour in batches): eggs get their own add step ("Add the eggs"), then a mixing step (e.g. 30 sec/speed 4). The lid opening is only for pouring liquids in a thin stream (e.g. oil for mayonnaise) or small additions at low speed – never for cracking eggs. The lid can't be removed while the blade is running.
 6. In own recipes use manual settings instead of modes – Created Recipes recognise only some modes (dough, blend, turbo, warm up), and Vorwerk's own pages disagree on this. Mention the mode in the step text as an alternative, and tell the user to check on the first run what their device shows.
-7. Short tips, always including:
+7. Short tips, ready to paste into the Cookidoo tips field. Layout (headings in the user's language): each topic on its own line ending with a colon; the text starts on the next line with a capital; one blank line between topics. Plain text only: no bold, no Markdown, no Unicode "bold" letters (they can show as squares on the Thermomix and can't be searched). Example:
+
+   ```
+   Bron:
+   AH Allerhande – Witte stoofperen in specerijensiroop met goudglitter (https://www.ah.nl/...)
+
+   Wat er anders is dan het origineel:
+   - ...
+
+   Peren:
+   In de Varoma passen ca. 6-8 kleine stoofpeertjes. ...
+
+   Nodig buiten de Thermomix:
+   Een zeef en een satéprikker.
+
+   Eerste keer:
+   Blijf in de buurt ...
+   ```
+
+   Always include:
+   - source: "Site – Title (URL)", with the URL in parentheses and no "for private use only" remark;
    - what changed vs. the original, warnings, approximate conversions (e.g. from cups, section 3);
    - first run: stay with the device, watch the first batch and adjust times/speeds; note what worked, because the recipe is untested and falls outside the official Thermomix success guarantee;
-   - copyright: this is someone else's recipe. Keep it private in Created Recipes for your own use and don't share or publish it or its photos without the author's permission (Cookidoo's own help says uploading recipes from third-party sources without permission is copyright infringement); upload only your own photos;
    - for TM5: Created Recipes won't show on the device screen – cook from the phone, setting parameters by hand.
+8. Copyright warning – only in the chat answer, never in the recipe or its tips: this is someone else's recipe. Keep it private in Created Recipes for your own use and don't share or publish it without the author's permission (Cookidoo's own help says uploading recipes from third-party sources without permission is copyright infringement); only photos you took yourself may be used.
 
 Created Recipes on the device need a TM6/TM7 with software 3.0+. Getting the recipe into Cookidoo (by hand or via the browser) is handled once, in section 7.
 
@@ -212,7 +252,7 @@ Created Recipes on the device need a TM6/TM7 with software 3.0+. Getting the rec
 
 End every conversion with a short closing block "Into Cookidoo", depending on what the session can do. Don't repeat it when the user is only adjusting the recipe.
 
-**A. Browser tools available (Claude in Chrome or another browser the session offers):** offer in one line to fill in the Cookidoo "Created Recipe" form for them once they have approved the recipe. Only if they say yes, read `reference/cookidoo-chrome.md` (same folder as this file) and follow it. It covers logging in (the user logs in themselves – never type a password), creating the draft, entering ingredients and steps with their settings, choosing the device, and leaving the final "Done" to the user. If the file can't be read, don't improvise browser steps: use B.
+**A. Browser tools available (Claude in Chrome or another browser the session offers):** offer in one line to fill in the Cookidoo "Created Recipe" form for them once they have approved the recipe. Only if they say yes, read `reference/cookidoo-chrome.md` (same folder as this file) and follow it. It covers logging in (the user logs in themselves – never type a password), creating the draft, entering ingredients and steps with their settings, choosing the device, and leaving the final "Done" to the user unless they explicitly ask you to confirm. If the file can't be read, don't improvise browser steps: use B.
 
 **B. No browser tools (or the user prefers to do it by hand):** say plainly that you can't fill in the page from here and explain how, short:
 1. Log in at cookidoo (the user's own country site) on a computer or in the app > My recipes > Created recipes > Create recipe (some countries also offer "Import recipe" – a pasted recipe may be turned into a draft there; check the result).
@@ -221,4 +261,4 @@ End every conversion with a short closing block "Into Cookidoo", depending on wh
 4. Choose the device (TM6/TM7; TM5 recipes don't show on the device), save, and sync/open it on the Thermomix (software 3.0+ for Created Recipes on TM6).
 Tell the user they can ask for a copy-friendly version (one block per step) to paste field by field.
 
-**C. Never** ask for, accept or type a Cookidoo password, and don't finish the final save for the user.
+**C. Never** ask for, accept or type a Cookidoo password, and never share or publish the recipe: it stays private. By default the final "Done" is the user's; click it yourself only if the user explicitly asks you to confirm or save.

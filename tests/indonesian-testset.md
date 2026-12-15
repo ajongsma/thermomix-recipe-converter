@@ -17,7 +17,7 @@ Popularity basis: dishes that recur in CNN Travel's "40 Indonesian foods" list a
 
 ## Checks for every case (from the skill's rules)
 
-- starts with a one-line rating and a short reason; title has the model "(TM6)" or the user's model
+- starts with a one-line rating and a short reason; the chat answer names the model; the Cookidoo title does not
 - weigh-as-you-go: no "prepare all ingredients first" step; each ingredient is weighed in the add step right before the action that uses it
 - add step and action step are never mixed; add-step text has no amounts, the amount is on the "->" line; counted items marked "no weighing", small amounts "by spoon"
 - regional or Indonesian ingredient names translated to what is sold in NL/BE (sereh/lemongrass, laos/galangal, kecap manis, trassi/shrimp paste, ketumbar, kemiri/candlenut), with substitutions only when asked
