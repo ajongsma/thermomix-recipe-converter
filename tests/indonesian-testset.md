@@ -19,10 +19,10 @@ Popularity basis: dishes that recur in CNN Travel's "40 Indonesian foods" list a
 
 - starts with a one-line rating and a short reason; the chat answer names the model; the Cookidoo title does not
 - weigh-as-you-go: no "prepare all ingredients first" step; each ingredient is weighed in the add step right before the action that uses it
-- add step and action step are never mixed; add-step text has no amounts, the amount is on the "->" line; counted items marked "no weighing", small amounts "by spoon"
+- add step and action step are never mixed; the amount is in the add-step text ("Voeg 70 g boter toe") and on the "->" line; counted items marked "no weighing", small amounts "by spoon"
 - regional or Indonesian ingredient names translated to what is sold in NL/BE (sereh/lemongrass, laos/galangal, kecap manis, trassi/shrimp paste, ketumbar, kemiri/candlenut), with substitutions only when asked
 - coconut milk and similar packaged items as grams plus the usual local pack size in the tips
-- oven/grill and pan work marked "Outside the Thermomix:", with the user's oven type or conventional and fan side by side
+- oven/grill and pan steps say what goes where and don't start with "Outside the Thermomix:"; with the user's oven type or conventional and fan side by side
 - chicken and ground meat steps: core temperature 74°C / 71°C, rest time and doneness cue; Sensor only if the user has it, never in a combi microwave unless the user chooses so
 - accessories (Friend, peeler, Sensor) appear only as an optional tip line
 - ends with the closing block "Into Cookidoo" (browser offer, or manual steps)

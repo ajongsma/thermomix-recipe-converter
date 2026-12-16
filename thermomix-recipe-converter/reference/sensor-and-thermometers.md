@@ -57,7 +57,7 @@ Other common guidelines (typical baking and sugar-work values, approximate, not 
 
 ## 5. How to write it in the recipe
 
-- Write the target next to the time, never instead of it: "Outside the Thermomix: Roast about 25-30 min at 180°C (fan oven 160-165°C) until the core reaches 74°C (poultry), checked with your Sensor or thermometer in the thickest part."
+- Write the target next to the time, never instead of it: "Leg de kipfilets in een ovenschaal en rooster ze ca. 25-30 min op 180°C (hetelucht 160-165°C), tot de kern 74°C is; meet met je Sensor of thermometer in het dikste deel."
 - Add the rest time and a doneness cue (juices run clear, flesh flakes, golden crust).
 - If the user has the Thermomix Sensor: add one line that it can't be linked to a Created Recipe step; the user starts Sensor Mode (TM6) or the Cooking Center app separately and sets the same target there.
 - If the oven is a combi microwave: say once that Vorwerk does not allow the Sensor in microwaves or combination ovens (section 2) and suggest an oven-safe thermometer or time plus cue instead. If the user says they already use the Sensor in the oven (hot-air) mode without problems, don't repeat the warning every recipe and don't forbid it; it is their choice, and it is their own responsibility. Never advise it yourself, and never when a microwave mode is on (metal probe, microwave radiation). Always keep time and doneness cue in the text as well, because a metal cavity can disturb the Bluetooth signal.

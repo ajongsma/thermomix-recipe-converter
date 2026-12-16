@@ -5,14 +5,14 @@ description: Converts a recipe from any URL, pasted text, photo, screenshot or P
 
 # Recipe URL -> Thermomix TM7 / TM6 / TM5
 
-Use when the user shares a link to a recipe (any website), pastes a recipe or sends a photo, screenshot or PDF of one, and wants a Thermomix version. Answer in the user's language; translate ingredient names and steps into it.
+Use when the user shares a link to a recipe (any website), pastes a recipe or sends a photo, screenshot or PDF of one, and wants a Thermomix version. Chat answers are in the language the user writes in; the recipe itself is in the recipe language (section 0). The Dutch sentences in this skill are examples: translate them into the recipe language.
 
 ## Reference files: only from this skill's own folder
 
 - Read the `reference/` files only from the folder this SKILL.md was loaded from. Never look for them elsewhere: not in iCloud, a project folder, a download or another copy. Those may be a different version, and they don't exist on other computers.
 - Before the first conversion in a chat, check that `reference/` is readable by opening the profile of the chosen model (section 2). If `reference/` is missing, say once, at the top of the answer, that the installation is incomplete and that the plugin must be reinstalled (with `thermomix-recipe-converter-plugin.zip` from the GitHub releases page). Then continue with the fallback rule given at each file ("If the file can't be read...") and the key limits in section 2. Don't repeat the message for each file.
 
-## 0. Device model
+## 0. Device model and recipe language
 
 - If the user has named their model (TM7, TM6, TM5), use it.
 - If not, check their saved profile/memory for a model and use that without asking.
@@ -22,11 +22,17 @@ Use when the user shares a link to a recipe (any website), pastes a recipe or se
 - Accessories: assume only the standard kit; the user having one tells nothing about other users. Use the Thermomix Friend, Sensor, peeler or other optional accessories only if the user has them (saved profile or conversation), and never make a recipe depend on one (section 3, `reference/accessories.md`).
 - "Any model" version (e.g. a recipe to share with someone who has another model): use only the limits common to all models – max 120°C (no Browning, no 160°C), no modes beyond Dough/Turbo, steaming at Varoma temperature/speed 1 with a note that the TM7 uses Steaming mode. Say "TM5/TM6/TM7" in the chat answer (not in the Cookidoo title), rate it for the strictest model (TM5), and add the TM5 note from section 6, point 7.
 
+**Recipe language.**
+- Known when the user names it in the request or it is in their saved profile/memory: use it and don't ask. The language the user writes in does not settle it by itself.
+- Otherwise ask once, together with the other profile questions and in the language the user writes in: "In welke taal wil je het recept? (standaard: Nederlands)".
+- No answer: use Dutch, say so in one line, and don't ask again in this chat.
+- The recipe language applies to the title, ingredients, steps, tips and headings, with the product names of that language and region. Chat answers stay in the language the user writes in.
+
 **Gear-neutral principle.** Users differ: model (TM5/TM6/TM7), optional accessories (Friend, Sensor, blade cover and peeler, own thermometer) and oven type (conventional, fan, combi microwave). Apart from the default model (TM6, section 0), never assume any of it, and never copy what one user owns into another user's recipe. Only what the user says, or what is in their saved profile, counts as known. Everything else is unknown, and then:
 - the recipe works with the standard kit, the model's own profile and a plain oven (conventional and fan values side by side);
 - an optional accessory appears at most as one short, clearly optional tip line ("With a Thermomix Friend you could..."), never as a step the recipe needs;
-- **profile questions per conversion, until known:** at the start of each conversion, check what is known (saved profile or earlier in the conversation). For every item still unknown, ask in ONE short combined message, before converting: (1) which optional accessories and appliances they have (Thermomix Friend, Sensor, blade cover and peeler, own thermometer, stand mixer such as a KitchenAid, hand blender such as a Bamix, with model if known, or none), (2) oven type (conventional, fan, combi microwave) when the recipe has an oven step. The model is not a question: it is TM6 unless the user says otherwise (section 0). Offer easy answers ("geen accessoires, heteluchtoven"). Items already known are not asked again. As soon as an answer is known, never ask it again; "none" is also an answer. Say in one line that the answer is kept for later conversions if the app has a memory or saved profile; otherwise the user may be asked again in a new chat.
-- if the user does not answer, convert anyway on the safe defaults above (TM6, standard kit, plain oven values side by side) and say so at the top; ask again at the next conversion.
+- **profile questions per conversion, until known:** at the start of each conversion, check what is known (saved profile or earlier in the conversation). For every item still unknown, ask in ONE short combined message, before converting: (1) which optional accessories and appliances they have (Thermomix Friend, Sensor, blade cover and peeler, own thermometer, stand mixer such as a KitchenAid, hand blender such as a Bamix, with model if known, or none), (2) oven type (conventional, fan, combi microwave) when the recipe has an oven step, (3) the recipe language (default: Dutch; asked only once, see above). The model is not a question: it is TM6 unless the user says otherwise (section 0). Offer easy answers ("geen accessoires, heteluchtoven, Nederlands"). Items already known are not asked again. As soon as an answer is known, never ask it again; "none" is also an answer. Say in one line that the answer is kept for later conversions if the app has a memory or saved profile; otherwise the user may be asked again in a new chat.
+- if the user does not answer, convert anyway on the safe defaults above (TM6, standard kit, plain oven values side by side, Dutch) and say so at the top; ask again at the next conversion, except for the language.
 - use an accessory only after the user says they have it, and even then never make the recipe depend on it.
 A recipe that someone else could receive (shared, "any model") is written without any accessory.
 
@@ -91,7 +97,13 @@ Say which units you used in one short line only when you inferred them (step 2) 
 
 Converting to the bowl's weights is always the first step; convert to imperial only at the end, if imperial was chosen.
 
-**Regional ingredient names** – when the source and the user's language or region differ (e.g. a US or UK recipe for a user in the Netherlands or Belgium), read `reference/ingredient-names.md` (same folder as this file) and use the local product names (courgette for zucchini, koriander for cilantro, ...). Names that mean different things in US and UK English (cilantro/coriander, eggplant/aubergine, "biscuit", "chips") are resolved from context. If a product has no exact local equivalent, give the closest one and say in the tips how it differs. If the file can't be read, translate names carefully and list the ones you are unsure about in the tips.
+**Regional ingredient names** – when the source differs from the recipe language or the user's region (e.g. a US or UK recipe written out in Dutch), read `reference/ingredient-names.md` (same folder as this file) and use the local product names (courgette for zucchini, koriander for cilantro, ...). Names that mean different things in US and UK English (cilantro/coriander, eggplant/aubergine, "biscuit", "chips") are resolved from context. If a product has no exact local equivalent, give the closest one and say in the tips how it differs. If the file can't be read, translate names carefully and list the ones you are unsure about in the tips.
+
+**Order and components**
+- Keep the order of the source recipe. Deviate only when the Thermomix needs it (e.g. grinding something dry before the bowl gets wet), and then say what differs and why, in the chat answer and in the tips.
+- Each component (base, filling, topping) has its own ingredient line, also when the same ingredient comes back: "20 Oreo-koekjes, voor de bodem" and "10 Oreo-koekjes, voor de vulling". Don't process portions of two components together to divide them later.
+- Explain words such as "garnish": which ingredient, how much and where it goes. Ingredient line: "4 Oreo-koekjes, voor de garnering (grof gehakt over de slagroom)". Step: "Hak voor de garnering 4 Oreo's grof met een mes en strooi ze over de slagroom".
+- Before answering, compare the step order with the source.
 
 **Ingredients**
 - Ingredient order = order of use.
@@ -99,19 +111,19 @@ Converting to the bowl's weights is always the first step; convert to imperial o
 - Large liquid volumes (stock from a whole chicken or bones in 3 l water, big soup pots): make a concentrated stock with less water in the bowl and add hot water when serving, cook the bird or bones in a pot outside the Thermomix, or halve the recipe. Say which you chose.
 - Long cooking: split times above 99 min into two steps (the manual timer goes to 99 min on the TM5; check your model), and keep the measuring cup out or the basket on the lid when the sauce must reduce.
 
-**Order of work in the bowl** (less washing): dry/hard things to grind -> set aside -> aromatics -> sauté -> cook -> blend.
+**Order of work in the bowl** – within one component, and only as far as the source order allows: dry/hard things to grind -> set aside -> aromatics -> sauté -> cook -> blend.
 
 **Weigh as you go (default)** – the user wants to use the built-in scale during cooking, not measure everything beforehand:
 - Never write a "prepare/measure all ingredients first" step and never assume ingredients are pre-weighed. Each ingredient is weighed straight into the bowl (or basket/Varoma) in the add step right before the action that uses it (section 6, point 5).
-- Order the ingredient list and steps so this works: dry or hard things first, liquids and sticky things last, and keep the scale's 1-3000 g range and the tare between additions in mind.
-- Only things that can't go on the scale in the bowl stay outside it (e.g. an ingredient for a pan, garnish, small spoon amounts under approx. 5 g): mark them as "Outside the Thermomix:" or list them in the ingredient list with a spoon measure.
+- Within one add step, put dry or hard things first and liquids and sticky things last; the order of the steps follows the source (see "Order and components"). Keep the scale's 1-3000 g range and the tare between additions in mind.
+- Only things that can't go on the scale in the bowl stay outside it (e.g. an ingredient for a pan, garnish, small spoon amounts under approx. 5 g): give them their own step that says where they go (section 6, point 5), or list them in the ingredient list with a spoon measure.
 - If an ingredient must be ready before the Thermomix runs (e.g. chopped by hand, melted separately), say so once at the top and keep it to the minimum.
 
 **Combine and parallelise** – a traditional recipe often needs fewer Thermomix steps:
 - Look for parallel cooking: rice, potatoes or vegetables in the basket or Varoma while the sauce, soup or stock cooks in the bowl (mind the water and the limits in section 2).
-- A step outside the Thermomix (frying mushrooms, boiling noodles, toasting nuts in a pan) fits inside a long cook in the bowl: put it right after the step that starts the cook, marked "Outside the Thermomix: meanwhile ...".
-- Ingredients that go in together share one add step ("Add the cream cheese, yogurt and sugar"), weighed one after another with tare, instead of one step per ingredient (add-step rules: section 6, point 5).
-- Merge steps when the result is the same (e.g. chop and sauté aromatics straight after each other without emptying the bowl).
+- A step outside the Thermomix (frying mushrooms, boiling noodles, toasting nuts in a pan) fits inside a long cook in the bowl: put it right after the step that starts the cook and say what happens meanwhile: "Bak intussen 250 g champignons goudbruin in een koekenpan".
+- Ingredients that go in together share one add step ("Voeg 250 g roomkaas, 100 g yoghurt en 75 g suiker toe"), weighed one after another with tare, instead of one step per ingredient (add-step rules: section 6, point 5).
+- Merge steps within one component when the result is the same (e.g. chop and sauté aromatics straight after each other without emptying the bowl).
 
 **Scaling (halving, doubling, other servings)**
 - Quantities scale linearly, times and temperatures do not: heating time scales roughly with volume, chopping/mixing time hardly at all. Say which times were adjusted.
@@ -147,7 +159,7 @@ Converting to the bowl's weights is always the first step; convert to imperial o
 
 **Vorwerk cooking tables** – for chopping, grating, grinding and steaming times, read `reference/cooking-tables.md` (in the same folder as this file) before choosing settings for these steps. They come from the Vorwerk Help Center (Dutch/Belgian edition, 2021) and beat the typical settings above. If the file can't be read, use the typical settings above and say in the tips that the times are estimates.
 
-**What the Thermomix can't do:** oven, grill, deep frying, pan-frying pancakes/cutlets. Mark such steps "Outside the Thermomix:". No baking in the bowl; suggest a Varoma-steamed cake only when it makes sense.
+**What the Thermomix can't do:** oven, grill, deep frying, pan-frying pancakes/cutlets. Write such steps as described in section 6, point 5 (what you take, where it goes, what you do). No baking in the bowl; suggest a Varoma-steamed cake only when it makes sense.
 
 **Oven, microwave and tin steps** – read `reference/oven-and-pans.md` (same folder as this file) for every step done outside the Thermomix in an oven, grill or microwave. It covers conventional vs fan oven vs combi microwave, °F/gas mark to °C, time adjustments, tin sizes and batter scaling, microwave wattage, and when to start preheating. If the user's oven type is not known (saved profile or conversation), ask once; if you can't ask, give conventional and fan-oven values side by side. If the file can't be read, convert °F with (°F - 32) x 5/9, give a conventional and a fan-oven value (15-20°C lower), and say in the tips that the oven values are approximate.
 
@@ -188,8 +200,8 @@ Format: verdict with stars and model, 4-5 points (✅/⚠️/❌), one-sentence 
 - recipe works with the standard kit alone; steps for optional accessories are marked "(optional: ...)" with an alternative
 - meat, poultry and fish steps outside the Thermomix: core temperature at or above the safe minimum, rest time, doneness cue, and the user's thermometer mentioned; Sensor never advised for a microwave or combi oven
 - oven steps: temperature for the user's oven type (or conventional and fan side by side), preheating moment, tin size, doneness cue; microwave-only mode never used for baking or browning
-- every step has an action and a setting
-- every ingredient that goes into the bowl appears in a separate add step (amount only in the scale line, not in the step text) right before the action that uses it (for scale linking in Cookidoo); no step both adds ingredients and runs a setting
+- every action step has a setting; every step without the Thermomix names the tool or place
+- every ingredient that goes into the bowl appears in a separate add step, with its amount in the step text and in the scale label, right before the action that uses it (for scale linking in Cookidoo); no step both adds ingredients and runs a setting
 - ingredients that go in together share one add step; parallel cooking used where it fits
 - counted or spooned ingredients have a line below the step ("no weighing" or "by spoon"); packaged items given as grams, local pack size noted in the tips
 - gear-neutral: no step needs an accessory, a stand mixer, a hand blender, a particular oven type or a thermometer; accessories only as optional tips
@@ -197,7 +209,13 @@ Format: verdict with stars and model, 4-5 points (✅/⚠️/❌), one-sentence 
 - no "measure everything first" step: every ingredient is weighed in the bowl when it is needed
 - after scaling: tips, times and capacity re-checked
 - Cookidoo title without the model; no photos
-- step text: no period before a setting or at the end of an add step; every action names what it works on; scale labels read as one correct sentence
+- step text: no period before a setting or at the end of an add step; scale labels read as one correct sentence
+- amounts in the step text everywhere: add steps ("Voeg 70 g boter toe") and handwork ("1 blikje gecondenseerde melk (397 g)", "2 blaadjes gelatine")
+- recipe language: known, asked once, or Dutch with a one-line note; title, ingredients, steps, tips and headings all in that language
+- step order compared with the source; every deviation named with the reason; each component has its own ingredient lines, no portions of two components processed together
+- "garnish" and similar words explained: ingredient, amount, where it goes
+- action steps: one action, everything in the bowl named, concrete result; the same result name in the steps that follow, no vague "mixture"
+- no step starts with "Outside the Thermomix:" ("Buiten de Thermomix:"); steps say what you take, where it goes and what you do, and mention when something comes out of the bowl or the freezer
 - tips in the layout of section 6, point 7: topic lines with a colon, "Site – Title (URL)" as source, the first-run note, no copyright paragraph, no bold
 - copyright warning given in the chat answer
 - local ingredient names used where source and user's region differ (`reference/ingredient-names.md`)
@@ -211,16 +229,19 @@ Cookidoo's own "Import recipe" (section 1, step 11) is not reliable for every si
 
 1. Rating (section 4).
 2. Title (without the model – this is the Cookidoo title), Servings, Prep time, Total time – separate lines. Source link.
-3. A short line "Outside the Thermomix:" listing anything that needs a pan, oven, microwave or grill (with oven type, temperature and tin size from `reference/oven-and-pans.md`), so the user knows up front. Leave it out if nothing is needed.
+3. A short overview line "Outside the Thermomix:" (in the recipe language; only here at the top, never at the start of a step) listing anything that needs a pan, oven, microwave or grill (with oven type, temperature and tin size from `reference/oven-and-pans.md`), so the user knows up front. Leave it out if nothing is needed.
 4. Ingredients in a code block, one per line (each line = one field), in the units chosen in section 3. Optional, only if asked: a separate shopping list of what the user probably still needs to buy.
-5. Steps come in two kinds – never mix them in one step:
-   - **Add step**: only puts ingredients into the bowl (or Varoma/basket), with the text "Add" + ingredient names WITHOUT amounts, e.g. "Add the butter" / "Add the cream cheese, Greek yogurt and sugar" (for Varoma/basket: "Add to the Varoma …"). No period at the end. Each ingredient is a scale tag with two fields. "Ingredient at weighing step" is the label shown in the sentence: no amount, worded so the whole step reads as one correct sentence, including the article, comma, "and" or closing word where needed (Dutch: "Voeg" + "de slagroom," + "de suiker en" + "de vanillesuiker toe"). "Ingredient in TM device" holds amount + name ("45 g butter") – the device shows this on the scale, and it is the only field with the amount. Do NOT write amounts in the step text – the amount is shown by the scale linked to the ingredient (the Cookidoo ingredient tag). Give the amount only in the line below the step: "-> scale: 45 g butter" (for a split ingredient, only the part used). No settings.
-   - **Action step**: runs the Thermomix (chop, cook, blend...), e.g. "Melt the butter" -> "-> 2 min / 50°C / speed 2". No new ingredients. No period between the text and the setting: "Hak de chocolade fijn 10 sec/snelheid 8", not "Hak de chocolade fijn. 10 sec/snelheid 8". Always name what the action works on: "Hak de chocolade fijn", "Los de gelatine op", "Klop de slagroom lobbig", not "Hak fijn" or "Los op".
-   - **Items you count or can't weigh** (eggs, a pinch, spoon amounts under approx. 5 g) still go in an add step, but the line below says "-> no weighing: 2 eggs" or "-> by spoon: 1 tsp baking soda". Exception: when the source gives eggs by weight or volume ("208 g eggs", "1/2 cup eggs"), beat them and weigh them on the scale like any other ingredient. Amounts of 1-2 g that matter (fresh yeast in pizza dough) are too small for the bowl's scale: give the spoon equivalent the source offers, or a precise kitchen scale if the user has one. When a weighed and a counted or spooned ingredient are added together, give the weighed amount first: "-> scale: 250 g flour; then by spoon: 1 tsp baking soda, 1/4 tsp salt". Packaged items (jar, tin, tub, "1 lb") go in as grams of the content, with the usual local pack size mentioned in the tips.
-   Example: 1. Add the butter (scale: 45 g butter) 2. Melt the butter (2 min/50°C/speed 2) 3. Add the digestive biscuits (scale: 180 g digestive biscuits) 4. Grind the biscuits to wet sand (10 s/speed 8). Several ingredients added together may share one add step. Steps outside the device start with "Outside the Thermomix:". Step text in `code` for copying, followed by "-> scale: ...", "-> time / temperature / [🔄] / speed N" or "-> no settings".
-   - No exceptions to separate steps. Don't carry over the stand-mixer technique "add one at a time while mixing" (eggs, flour in batches): eggs get their own add step ("Add the eggs"), then a mixing step (e.g. 30 sec/speed 4). The lid opening is only for pouring liquids in a thin stream (e.g. oil for mayonnaise) or small additions at low speed – never for cracking eggs. The lid can't be removed while the blade is running.
+5. Steps come in three kinds (add, action, without the Thermomix) – never mix them in one step:
+   - **Add step**: only puts ingredients into the bowl (or Varoma/basket). The amount is always in the sentence: "Voeg 70 g boter toe", not "Voeg de boter toe" (for Varoma/basket: "Leg 400 g broccoli in de Varoma"). No period at the end. Each weighed ingredient is a scale tag with two fields. "Ingredient at weighing step" is the label shown in the sentence: amount + name, worded so the whole step reads as one correct sentence, including the comma, "and" or closing word where needed ("Voeg" + "240 g slagroom en" + "45 g poedersuiker toe"). "Ingredient in TM device" holds amount + name only ("240 g slagroom") – the device shows this on the scale. Repeat it in the line below the step: "-> scale: 240 g slagroom, 45 g poedersuiker" (for a split ingredient, only the part used). No settings.
+   - **Action step**: runs the Thermomix (chop, cook, blend...), e.g. "Smelt de boter" -> "-> 2 min / 50°C / speed 2". No new ingredients. No period between the text and the setting: "Hak de chocolade fijn 10 sec/snelheid 8", not "Hak de chocolade fijn. 10 sec/snelheid 8".
+     - Describe one action, name everything that is in the bowl and say what the result is: "Maal de Oreo's en de gesmolten boter samen tot vochtige koekkruimels". Not "Maal de Oreo's fijn" (the butter is missing) and not "Maal de Oreo's fijn en meng ze met de boter" (reads as two actions in a row).
+     - Give the result a concrete name (koekkruimels, vanilleroom, ijsmengsel, slagroomtopping) instead of a vague "mengsel", and use that same name in the steps that follow.
+   - **Step without the Thermomix**: don't start with "Outside the Thermomix:" ("Buiten de Thermomix:"). Say what you take, where it goes and what you do with it: "Doe de koekkruimels in een springvorm van 23 cm. Druk ze stevig aan op de bodem en een stukje omhoog langs de rand." Name the tool or place (springform tin, large bowl, small bowl, pan, oven, freezer) and say so when something comes out of the mixing bowl or the freezer: "Haal de taart uit de vriezer". Name amounts here too: "1 blikje gecondenseerde melk (397 g)", "2 blaadjes gelatine". Normal sentences with periods.
+   - **Items you count or can't weigh** (eggs, a pinch, spoon amounts under approx. 5 g) still go in an add step with the count or spoon measure in the sentence ("Voeg 2 eieren toe"), as plain text without a scale tag; the line below says "-> no weighing: 2 eggs" or "-> by spoon: 1 tsp baking soda". Exception: when the source gives eggs by weight or volume ("208 g eggs", "1/2 cup eggs"), beat them and weigh them on the scale like any other ingredient. Amounts of 1-2 g that matter (fresh yeast in pizza dough) are too small for the bowl's scale: give the spoon equivalent the source offers, or a precise kitchen scale if the user has one. When a weighed and a counted or spooned ingredient are added together, give the weighed amount first: "-> scale: 250 g flour; then by spoon: 1 tsp baking soda, 1/4 tsp salt". Packaged items (jar, tin, tub, "1 lb") go in as grams of the content, with the usual local pack size mentioned in the tips.
+   Example: 1. Voeg 70 g boter toe (scale: 70 g boter) 2. Smelt de boter (2 min/50°C/speed 2) 3. Voeg 180 g volkorenbiscuits toe (scale: 180 g volkorenbiscuits) 4. Maal de biscuits en de gesmolten boter samen tot vochtige koekkruimels (10 s/speed 8) 5. Doe de koekkruimels in een springvorm van 23 cm en druk ze stevig aan op de bodem. (no settings). Several ingredients added together may share one add step. Step text in `code` for copying, followed by "-> scale: ...", "-> time / temperature / [🔄] / speed N" or "-> no settings".
+   - No exceptions to separate steps. Don't carry over the stand-mixer technique "add one at a time while mixing" (eggs, flour in batches): eggs get their own add step ("Voeg 3 eieren toe"), then a mixing step (e.g. 30 sec/speed 4). The lid opening is only for pouring liquids in a thin stream (e.g. oil for mayonnaise) or small additions at low speed – never for cracking eggs. The lid can't be removed while the blade is running.
 6. In own recipes use manual settings instead of modes – Created Recipes recognise only some modes (dough, blend, turbo, warm up), and Vorwerk's own pages disagree on this. Mention the mode in the step text as an alternative, and tell the user to check on the first run what their device shows.
-7. Short tips, ready to paste into the Cookidoo tips field. Layout (headings in the user's language): each topic on its own line ending with a colon; the text starts on the next line with a capital; one blank line between topics. Plain text only: no bold, no Markdown, no Unicode "bold" letters (they can show as squares on the Thermomix and can't be searched). Example:
+7. Short tips, ready to paste into the Cookidoo tips field. Layout (headings in the recipe language): each topic on its own line ending with a colon; the text starts on the next line with a capital; one blank line between topics. Plain text only: no bold, no Markdown, no Unicode "bold" letters (they can show as squares on the Thermomix and can't be searched). Example:
 
    ```
    Bron:
@@ -241,7 +262,7 @@ Cookidoo's own "Import recipe" (section 1, step 11) is not reliable for every si
 
    Always include:
    - source: "Site – Title (URL)", with the URL in parentheses and no "for private use only" remark;
-   - what changed vs. the original, warnings, approximate conversions (e.g. from cups, section 3);
+   - what changed vs. the original (including a different step order and why), warnings, approximate conversions (e.g. from cups, section 3);
    - first run: stay with the device, watch the first batch and adjust times/speeds; note what worked, because the recipe is untested and falls outside the official Thermomix success guarantee;
    - for TM5: Created Recipes won't show on the device screen – cook from the phone, setting parameters by hand.
 8. Copyright warning – only in the chat answer, never in the recipe or its tips: this is someone else's recipe. Keep it private in Created Recipes for your own use and don't share or publish it without the author's permission (Cookidoo's own help says uploading recipes from third-party sources without permission is copyright infringement); only photos you took yourself may be used.

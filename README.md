@@ -25,17 +25,17 @@ Ingredients
 ...
 
 Steps
-1. Add the Parmesan.
-   -> scale: 115 g
-2. Grate.
+1. Add 115 g Parmesan
+   -> scale: 115 g Parmesan
+2. Grate the Parmesan to a fine powder
    -> 12 s / speed 10
-3. Add the ricotta, egg, mozzarella, salt and pepper.
+3. Add 450 g ricotta, 115 g mozzarella, 1 egg, 1/2 tsp salt and a pinch of pepper
    -> scale: 450 g ricotta, 115 g mozzarella; no weighing: 1 egg; by spoon: 1/2 tsp salt, pepper
-4. Mix.
+4. Mix the Parmesan, ricotta, mozzarella, egg and seasoning into an even cheese filling
    -> 15 s / reverse / speed 2
 ```
 
-More converted examples are in `tests/`.
+More converted examples are in `tests/`. They were made with earlier versions, so their step wording follows older rules.
 
 ## Install
 
@@ -106,6 +106,7 @@ Only the files needed for the request are read: the profile of the chosen model,
 - Cups and spoons converted per ingredient, with US (237 ml) vs metric (250 ml) cups, instead of one rough range.
 - Settings checked against the Vorwerk cooking tables (Dutch/Belgian edition, 2021): corrected nuts, cabbage, icing sugar, garlic, and per-food steaming times.
 - New steps: look for a tested Cookidoo recipe of the same dish first, parallel cooking with basket/Varoma, scaling rules, first-run and safety notes, private-recipe reminder, optional "Outside the Thermomix" summary and shopping list.
+- The recipe is written in the language you choose (asked once, Dutch by default); the chat stays in your own language.
 - Default model is the TM6. Another model is used when the user names it or it is in their saved profile.
 - Inputs: photos, screenshots and PDFs; fallback when a page is blocked. Mentions Cookidoo's own "Import recipe" as an option instead of claiming it never works.
 - "Any model" version that stays within the limits common to TM5, TM6 and TM7.

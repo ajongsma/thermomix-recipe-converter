@@ -1,6 +1,6 @@
 # Regional ingredient names (US/UK English -> Dutch/Belgian)
 
-Used by the thermomix-recipe-converter skill (SKILL.md, section 3). Read this when the source recipe is in English (US or UK) and the user is in the Netherlands or Belgium. For other languages, translate along the same lines. Entries marked "approx." have no exact local equivalent; mention the difference in the tips.
+Used by the thermomix-recipe-converter skill (SKILL.md, section 3). Read this when the source recipe is in English (US or UK) and the recipe language (SKILL.md, section 0) is Dutch. For other languages, translate along the same lines. Entries marked "approx." have no exact local equivalent; mention the difference in the tips.
 
 ## Produce and herbs
 | Source term | Use |

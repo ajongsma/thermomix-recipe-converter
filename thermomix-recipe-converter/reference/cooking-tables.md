@@ -47,4 +47,4 @@ Steaming (500 g water or stock in the bowl, time/Varoma/speed 1; keep a few hole
 | Meatballs (apricot size) | – | 500 g: 24-27 min |
 | Pork tenderloin (halved) | – | 500 g: 25 min |
 
-Notes from the source: for steaming longer than 30 min add 250 g water per extra 15 min; larger amounts of fish, meat or fruit are split over Varoma dish and tray; steamed beef tenderloin or similar needs a quick sear in a hot pan afterwards for a crust (an "Outside the Thermomix:" step).
+Notes from the source: for steaming longer than 30 min add 250 g water per extra 15 min; larger amounts of fish, meat or fruit are split over Varoma dish and tray; steamed beef tenderloin or similar needs a quick sear in a hot pan afterwards for a crust (a step without the Thermomix that names the pan).

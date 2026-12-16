@@ -1,5 +1,14 @@
 # Changelog (this fork)
 
+## v1.3.1 (2026-12-17)
+
+- Amounts are in the step text again: "Voeg 70 g boter toe". The scale label holds amount and name, worded so the sentence is correct; handwork names amounts too. This replaces the v1.2.2 rule that the amount appears only in the device field.
+- Recipe language: asked once with the other profile questions, Dutch by default. Chat answers stay in the language the user writes in.
+- Order: the source order is kept unless the Thermomix needs another one, which is then explained. Each component has its own ingredient lines, and words such as "garnish" are explained.
+- Action steps describe one action, name everything in the bowl and give the result a concrete name that later steps reuse.
+- Steps without the Thermomix no longer start with "Outside the Thermomix:"; they say what you take, where it goes and what you do. The overview at the top and the heading in the tips stay.
+- Cookidoo form: wait and click into another step before leaving the editor, because the last label can be lost.
+
 ## v1.2.2 (2026-12-15)
 
 Installation:

@@ -75,7 +75,7 @@ Recipes for the microwave state a wattage. Time for your oven = recipe time x re
 
 ## 6. Putting it in the recipe
 
-- In the step before the Thermomix step that ends shortly before the oven is needed, add: "Outside the Thermomix: Start preheating the oven to X°C (type)." A full-size oven usually needs about 10-15 min; a combi microwave is often faster – check the manual.
-- Write the oven step with the user's oven type first and the alternative in brackets, for example: "Outside the Thermomix: Bake 30-35 min at 160-165°C (fan oven) [180°C conventional], until a skewer comes out clean."
+- In the step before the Thermomix step that ends shortly before the oven is needed, add: "Verwarm intussen de oven voor op X°C (type)." A full-size oven usually needs about 10-15 min; a combi microwave is often faster – check the manual.
+- Write the oven step with the user's oven type first and the alternative in brackets, for example: "Zet de springvorm in het midden van de oven en bak de cake 30-35 min op 160-165°C (hetelucht) [180°C boven- en onderwarmte], tot een satéprikker er schoon uitkomt." Don't start the step with "Outside the Thermomix:" (SKILL.md section 6, point 5).
 - Mention the tin size and, if it was adjusted, the batter scaling factor.
 - Put every oven-related temperature in the unit system chosen in SKILL.md section 3.
