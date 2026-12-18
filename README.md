@@ -39,6 +39,31 @@ To check the installation, ask in a new chat: "List the files in the reference f
 
 Then paste a recipe link: "Convert this for my TM6: https://…".
 
+## Structure
+
+```
+thermomix-recipe-converter/
+├── SKILL.md                    core instructions, rating, answer format, checklist
+└── reference/
+    ├── cooking-tables.md       chop/grind/steam times (condensed Vorwerk tables)
+    ├── cups-and-units.md       cups, ounces, imperial output, grams per cup
+    ├── ingredient-names.md     US/UK to local product names (e.g. zucchini -> courgette)
+    ├── oven-and-pans.md        oven vs fan oven vs combi microwave, °F/gas mark, tins, preheating
+    ├── sensor-and-thermometers.md  core temperatures, Thermomix Sensor and own thermometer
+    ├── accessories.md          standard kit vs optional accessories (Friend, peeler, ...)
+    ├── stand-mixer.md          stand mixer (KitchenAid and others) as optional extra appliance
+    ├── hand-blender.md         hand blender (Bamix and others) as optional extra appliance
+    ├── cookidoo-chrome.md      filling in the Cookidoo form via Claude in Chrome
+    └── tm-models/
+        ├── tm7.md
+        ├── tm6.md
+        └── tm5.md
+scripts/build_zips.py           builds and checks the skill ZIP and the plugin ZIP
+tests/                          converted test recipes and test sets with findings
+```
+
+Only the files needed for the request are read: the profile of the chosen model, the units file only for cups or imperial, the Chrome file only when form filling is requested.
+
 ## Changes compared to upstream
 
 See the [changelog](CHANGELOG.md). In short:
