@@ -19,6 +19,8 @@ The Thermomix already blends, purees and emulsifies well, also hot. A hand blend
 - **Quick fixing** of a lumpy sauce without pouring it into the bowl.
 - For big volumes, hot soups in the bowl, fine purees and nut butters the Thermomix usually does better; the hand blender is not a replacement.
 
+- **Small amounts of cream (under approx. 200 g):** whip with the whipping disc (klopschijf/beater) in a tall measuring jug, not with the Thermomix butterfly (needs approx. 200 g) and not in a stand mixer. Cold cream and jug; stop as soon as it holds (check the manual for speed). Alternative in the tips: hand whisk in a cold bowl.
+
 ## 3. How to write it
 
 - Default stays Thermomix-only. If the user has a hand blender, add one tip line only where it clearly beats the Thermomix (tiny batch, pan finish).

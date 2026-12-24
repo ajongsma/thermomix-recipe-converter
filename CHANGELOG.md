@@ -1,5 +1,14 @@
 # Changelog (this fork)
 
+## v1.3.2 (2026-12-24)
+
+- Following the source: the source's own Thermomix method is the basis (settings checked against the model profile, deviations named); form and size kept; no silent quantity changes; control points and decisive techniques kept; cup conversions checked per ingredient (caramel sauce and ground nuts added to the table); richer cream (double cream approx. 48% versus whipping cream approx. 35%) noted in the tips.
+- Thermomix technique: whipping time is a maximum with a "start watching from" moment; scraping down is its own step; butterfly needs at least approx. 200 g cream, large amounts in portions; small amounts already in the bowl are whipped on there; after long Varoma steaming check the liquid and reduce in rounds of 10 min.
+- Other appliances: KitchenAid for approx. 250 g cream and more and for gelatin in a thin stream; small amounts (under approx. 200 g) with the whipping disc of the hand blender in a tall measuring jug; KitchenAid recipes start with bowl and whisk in the fridge; ingredients for KitchenAid steps are weighed separately; always an alternative without the extra appliance.
+- Step text: no place in Thermomix-only recipes; in recipes with several appliances every step names its bowl, and the tips get "Welk apparaat:"; preparation that decides the result is in the step.
+- Ingredient lines: `amount product (shopping info) [part]`, no preparation words, `[part]` only for products used in more than one part (replaces ", voor de bodem").
+- Cookidoo form: wait about 1 minute after "te snel wijzigingen"; read steps and ingredients back after saving.
+
 ## v1.3.1 (2026-12-17)
 
 - Amounts are in the step text again: "Voeg 70 g boter toe". The scale label holds amount and name, worded so the sentence is correct; handwork names amounts too. This replaces the v1.2.2 rule that the amount appears only in the device field.

@@ -99,10 +99,19 @@ Converting to the bowl's weights is always the first step; convert to imperial o
 
 **Regional ingredient names** – when the source differs from the recipe language or the user's region (e.g. a US or UK recipe written out in Dutch), read `reference/ingredient-names.md` (same folder as this file) and use the local product names (courgette for zucchini, koriander for cilantro, ...). Names that mean different things in US and UK English (cilantro/coriander, eggplant/aubergine, "biscuit", "chips") are resolved from context. If a product has no exact local equivalent, give the closest one and say in the tips how it differs. If the file can't be read, translate names carefully and list the ones you are unsure about in the tips.
 
+**Following the source** – the source decides; the skill adapts it and doesn't redesign it:
+1. If the source has its own Thermomix method (a Cookidoo or blog recipe made for the Thermomix), use it as the basis: quantities, times, settings, order. Check the settings against the model profile (section 2) and name every deviation, with the reason, in the tips.
+2. Keep the form and size of the source (a cake stays a cake, no individual-glass version) unless the user asks for a variant.
+3. Never change quantities silently (don't halve the cream, don't double the coulis). Every deviation, also scaling up for the bowl, goes under "Wat er anders is dan het origineel" in the tips (section 6, point 7).
+4. Keep the control points of the source, such as temperatures at which something is added (e.g. butter in at 110°C when making caramel).
+5. If the source follows a technique that decides the result, keep it: chocolate stirred into warm cream off the heat (in the Thermomix: heat the cream first, then stir in the chocolate without heat), cream cheese beaten smooth separately first, cream whipped separately and folded in.
+6. Check every conversion from cups and spoons per ingredient (`reference/cups-and-units.md`), e.g. 1/4 cup caramel sauce approx. 80 g, 2 tbsp ground pecans approx. 15 g.
+7. If the source uses richer cream (double cream approx. 48% fat versus whipping cream approx. 35%), say so in the tips and what it does: richer and firmer, whips faster and sets more; with a lower fat percentage the result is softer, so check the texture and whip a little longer.
+
 **Order and components**
 - Keep the order of the source recipe. Deviate only when the Thermomix needs it (e.g. grinding something dry before the bowl gets wet), and then say what differs and why, in the chat answer and in the tips.
-- Each component (base, filling, topping) has its own ingredient line, also when the same ingredient comes back: "20 Oreo-koekjes, voor de bodem" and "10 Oreo-koekjes, voor de vulling". Don't process portions of two components together to divide them later.
-- Explain words such as "garnish": which ingredient, how much and where it goes. Ingredient line: "4 Oreo-koekjes, voor de garnering (grof gehakt over de slagroom)". Step: "Hak voor de garnering 4 Oreo's grof met een mes en strooi ze over de slagroom".
+- Each component (base, filling, topping) has its own ingredient line, also when the same ingredient comes back: "20 Oreo-koekjes [bodem]" and "10 Oreo-koekjes [vulling]" (format: section 6, point 4). Don't process portions of two components together to divide them later.
+- Explain words such as "garnish": which ingredient, how much and where it goes. Ingredient line: "4 Oreo-koekjes [garnering]" (the chopping is described in the step, not in the list). Step: "Hak voor de garnering 4 Oreo's grof met een mes en strooi ze over de slagroom".
 - Before answering, compare the step order with the source.
 
 **Ingredients**
@@ -146,7 +155,7 @@ Converting to the bowl's weights is always the first step; convert to imperial o
 - pasta: 1.5 l water, max 300-400 g, package time +1-2 min/100°C/🔄/speed 1
 - rice/grains: basket, 1-1.2 l water, 15-20 min/100°C/speed 4 (TM7/TM6: Rice cooker mode)
 - béchamel/custard: 7-10 min/90°C/speed 3-4
-- whipped cream/egg whites: butterfly, speed 3.5, no time, watch it; cold bowl and cream
+- whipped cream: butterfly, speed 3.5, cold bowl and cream, time as a maximum with a "start watching from" moment (technique details below); egg whites: butterfly, speed 3.5, no fixed time, watch it
 - yeast/pierogi dough: 30 s/speed 6, then Dough mode 2-3 min; use cold water for a long cold rise (pizza), because the blade warms the dough
 - fresh egg pasta dough: 30 s/speed 6, then Dough mode 2 min, rest 20 min wrapped (own estimate – calibrate against a Cookidoo pasta recipe)
 - meat paste for meatballs, fish balls or sausage meat (bakso): partly frozen meat or mince with crushed ice, 15 s/speed 8, scrape down, then binder and starch 20 s/speed 6; short bursts and scraping keep the paste cold (own estimate – not in the Vorwerk table)
@@ -159,15 +168,22 @@ Converting to the bowl's weights is always the first step; convert to imperial o
 
 **Vorwerk cooking tables** – for chopping, grating, grinding and steaming times, read `reference/cooking-tables.md` (in the same folder as this file) before choosing settings for these steps. They come from the Vorwerk Help Center (Dutch/Belgian edition, 2021) and beat the typical settings above. If the file can't be read, use the typical settings above and say in the tips that the times are estimates.
 
+**Thermomix technique details** (own estimates unless the source or the Vorwerk tables give the value)
+- Whipping cream: the time is a maximum ("klop max. 40 sec, kijk vanaf 25 sec mee"). Use the range of the source when it has one.
+- Mixing until smooth: scraping down with the spatula and mixing again are separate steps (scraping: "-> no settings").
+- Butterfly whisk: at least approx. 200 g cream. Large amounts (e.g. approx. 950 g mousse) are whipped in portions.
+- Small amounts that are already in the bowl: whip on in the Thermomix instead of emptying it (e.g. whip everything until soft: it holds a loose shape and the peak folds over when you lift the whisk; scoop half out; whip the rest until stiff: the peak stands up straight).
+- After long steaming in the Varoma: first check the liquid in the bowl, then reduce in rounds of 10 min so that nothing burns.
+
 **What the Thermomix can't do:** oven, grill, deep frying, pan-frying pancakes/cutlets. Write such steps as described in section 6, point 5 (what you take, where it goes, what you do). No baking in the bowl; suggest a Varoma-steamed cake only when it makes sense.
 
 **Oven, microwave and tin steps** – read `reference/oven-and-pans.md` (same folder as this file) for every step done outside the Thermomix in an oven, grill or microwave. It covers conventional vs fan oven vs combi microwave, °F/gas mark to °C, time adjustments, tin sizes and batter scaling, microwave wattage, and when to start preheating. If the user's oven type is not known (saved profile or conversation), ask once; if you can't ask, give conventional and fan-oven values side by side. If the file can't be read, convert °F with (°F - 32) x 5/9, give a conventional and a fan-oven value (15-20°C lower), and say in the tips that the oven values are approximate.
 
 **Core-temperature steps (meat, poultry, fish, bread)** – for oven or pan steps outside the Thermomix, read `reference/sensor-and-thermometers.md` (same folder as this file). It holds the safe core temperatures, how to write the target next to the time, and what the user's Thermomix Sensor or own thermometer can and cannot do (no Sensor in a microwave or combi oven; no link to Created Recipe steps). If you don't know which thermometer the user has, ask once. If the file can't be read, use time plus doneness cues and, for poultry and ground meat, say they must be cooked through (74°C and 71°C core).
 
-**Stand mixer (KitchenAid or other)** – only if the user has one or a recipe clearly gains from it (whipping, large doughs, creaming): read `reference/stand-mixer.md` (same folder as this file) for models, tools, speeds and how to split the work. Never required; if the file can't be read, offer it only as a tip and give a Thermomix-only or by-hand version.
+**Stand mixer (KitchenAid or other)** – only if the user has one or a recipe clearly gains from it (whipping, large doughs, creaming): read `reference/stand-mixer.md` (same folder as this file) for models, tools, speeds and how to split the work. It also holds the split rules for recipes with several appliances (cream amounts, cold bowl and whisk, weighing separately, "Zonder KitchenAid" alternative). Never required; if the file can't be read, offer it only as a tip and give a Thermomix-only or by-hand version.
 
-**Hand blender (Bamix or other)** – only if the user has one or a step clearly gains from it (tiny batches, finishing in a pan, emulsions): read `reference/hand-blender.md` (same folder as this file). Never required; if the file can't be read, offer it only as a tip.
+**Hand blender (Bamix or other)** – only if the user has one or a step clearly gains from it (tiny batches, finishing in a pan, emulsions): read `reference/hand-blender.md` (same folder as this file). It also holds the rule for small amounts of cream (whipping disc in a tall measuring jug). Never required; if the file can't be read, offer it only as a tip.
 
 **Optional accessories (Friend, blade cover and peeler, Sensor, TM7 attachments)** – read `reference/accessories.md` (same folder as this file) when a recipe could use one or the user mentions one. If the user has the blade cover and peeler, peeling, slow-cook and sous-vide steps follow section 5 of that file. For a Friend variant, borrow settings from a similar Cookidoo recipe found with the filter "Thermomix Friend". Not everyone has them: the main recipe always works with the standard kit, optional steps are marked "(optional: ...)" with an alternative, and for a user who has a Thermomix Friend a variant is offered in one line in the tips when it would clearly help, and written only if the user says yes (or asks for it). If the file can't be read, use the standard kit only and don't mention optional accessories.
 
@@ -221,7 +237,10 @@ Format: verdict with stars and model, 4-5 points (✅/⚠️/❌), one-sentence 
 - local ingredient names used where source and user's region differ (`reference/ingredient-names.md`)
 - "any model" version: only limits common to all models; the chat answer names all three
 - recipes for a pressure cooker, slow cooker or air fryer: times converted from the method and marked as estimates
-- a Thermomix source's settings checked against the model profile, not copied
+- a Thermomix source's method used as the basis and its settings checked against the model profile; every deviation named with the reason
+- source followed: form and size kept, no silent quantity changes, control points and decisive techniques kept; every deviation listed under "Wat er anders is dan het origineel"
+- ingredient lines: `amount product (shopping info) [part]`, no preparation words, [part] only for products used in more than one part, scale-tag field without [ ] and ( )
+- place named in step text only where it adds something; recipes with several appliances name the bowl in every step and have "Welk apparaat:" and an alternative without the extra appliance
 
 ## 6. Answer format – for the Cookidoo form
 
@@ -230,7 +249,12 @@ Cookidoo's own "Import recipe" (section 1, step 11) is not reliable for every si
 1. Rating (section 4).
 2. Title (without the model – this is the Cookidoo title), Servings, Prep time, Total time – separate lines. Source link.
 3. A short overview line "Outside the Thermomix:" (in the recipe language; only here at the top, never at the start of a step) listing anything that needs a pan, oven, microwave or grill (with oven type, temperature and tin size from `reference/oven-and-pans.md`), so the user knows up front. Leave it out if nothing is needed.
-4. Ingredients in a code block, one per line (each line = one field), in the units chosen in section 3. Optional, only if asked: a separate shopping list of what the user probably still needs to buy.
+4. Ingredients in a code block, one per line (each line = one Cookidoo field and the basis for a shopping list), in the units chosen in section 3. Form: `amount product (shopping info) [part]`, e.g. `60 g roomboter [appel]`, `480 g slagroom [ijs]`, `350 g slagroom (min. 35% vet)`.
+   - `[part]` only when the same product is used in more than one part of the recipe; one short word, no "voor de".
+   - `( ... )` only for shopping info: fat percentage, variety (e.g. Elstar), pack, number of pieces, frozen.
+   - No preparation words in the list (peeled, diced, cold, room temperature) and no short labels in brackets such as "(appel)": preparation that decides the result goes in the step text (point 5).
+   - The field "Ingredient in TM device" of a scale tag holds only amount + product ("100 g roomboter"), without [ ] or ( ).
+   Optional, only if asked: a separate shopping list of what the user probably still needs to buy.
 5. Steps come in three kinds (add, action, without the Thermomix) – never mix them in one step:
    - **Add step**: only puts ingredients into the bowl (or Varoma/basket). The amount is always in the sentence: "Voeg 70 g boter toe", not "Voeg de boter toe" (for Varoma/basket: "Leg 400 g broccoli in de Varoma"). No period at the end. Each weighed ingredient is a scale tag with two fields. "Ingredient at weighing step" is the label shown in the sentence: amount + name, worded so the whole step reads as one correct sentence, including the comma, "and" or closing word where needed ("Voeg" + "240 g slagroom en" + "45 g poedersuiker toe"). "Ingredient in TM device" holds amount + name only ("240 g slagroom") – the device shows this on the scale. Repeat it in the line below the step: "-> scale: 240 g slagroom, 45 g poedersuiker" (for a split ingredient, only the part used). No settings.
    - **Action step**: runs the Thermomix (chop, cook, blend...), e.g. "Smelt de boter" -> "-> 2 min / 50°C / speed 2". No new ingredients. No period between the text and the setting: "Hak de chocolade fijn 10 sec/snelheid 8", not "Hak de chocolade fijn. 10 sec/snelheid 8".
@@ -240,6 +264,9 @@ Cookidoo's own "Import recipe" (section 1, step 11) is not reliable for every si
    - **Items you count or can't weigh** (eggs, a pinch, spoon amounts under approx. 5 g) still go in an add step with the count or spoon measure in the sentence ("Voeg 2 eieren toe"), as plain text without a scale tag; the line below says "-> no weighing: 2 eggs" or "-> by spoon: 1 tsp baking soda". Exception: when the source gives eggs by weight or volume ("208 g eggs", "1/2 cup eggs"), beat them and weigh them on the scale like any other ingredient. Amounts of 1-2 g that matter (fresh yeast in pizza dough) are too small for the bowl's scale: give the spoon equivalent the source offers, or a precise kitchen scale if the user has one. When a weighed and a counted or spooned ingredient are added together, give the weighed amount first: "-> scale: 250 g flour; then by spoon: 1 tsp baking soda, 1/4 tsp salt". Packaged items (jar, tin, tub, "1 lb") go in as grams of the content, with the usual local pack size mentioned in the tips.
    Example: 1. Voeg 70 g boter toe (scale: 70 g boter) 2. Smelt de boter (2 min/50°C/speed 2) 3. Voeg 180 g volkorenbiscuits toe (scale: 180 g volkorenbiscuits) 4. Maal de biscuits en de gesmolten boter samen tot vochtige koekkruimels (10 s/speed 8) 5. Doe de koekkruimels in een springvorm van 23 cm en druk ze stevig aan op de bodem. (no settings). Several ingredients added together may share one add step. Step text in `code` for copying, followed by "-> scale: ...", "-> time / temperature / [🔄] / speed N" or "-> no settings".
    - No exceptions to separate steps. Don't carry over the stand-mixer technique "add one at a time while mixing" (eggs, flour in batches): eggs get their own add step ("Voeg 3 eieren toe"), then a mixing step (e.g. 30 sec/speed 4). The lid opening is only for pouring liquids in a thin stream (e.g. oil for mayonnaise) or small additions at low speed – never for cracking eggs. The lid can't be removed while the blade is running.
+   - **Naming the place in step text:** in a recipe that only uses the Thermomix, don't name the place ("Voeg 100 g boter toe", "Plaats de vlinder"), only where it adds something (e.g. "Doe terug in de mengkom"). In a recipe with several appliances every step names its bowl: "de mengkom van de Thermomix" or "de kom van de KitchenAid", also when transferring ("Schep uit de mengkom van de Thermomix in de kom van de KitchenAid"). In the tips a topic "Welk apparaat:" lists who does what.
+   - **Preparation that decides the result** (cold, room temperature, peeled, diced) is written in the step text where it matters ("Voeg 250 g koude slagroom toe"), not in the ingredient list.
+   - **Steps in another appliance:** ingredients for a KitchenAid, hand blender or other step are not on the Thermomix scale: the line below says "-> weigh separately: 250 g slagroom", and say once in the tips that these are weighed separately. The first step of a KitchenAid recipe is "Zet de kom en de garde van de KitchenAid in de koelkast" (see `reference/stand-mixer.md`).
 6. In own recipes use manual settings instead of modes – Created Recipes recognise only some modes (dough, blend, turbo, warm up), and Vorwerk's own pages disagree on this. Mention the mode in the step text as an alternative, and tell the user to check on the first run what their device shows.
 7. Short tips, ready to paste into the Cookidoo tips field. Layout (headings in the recipe language): each topic on its own line ending with a colon; the text starts on the next line with a capital; one blank line between topics. Plain text only: no bold, no Markdown, no Unicode "bold" letters (they can show as squares on the Thermomix and can't be searched). Example:
 
@@ -263,6 +290,8 @@ Cookidoo's own "Import recipe" (section 1, step 11) is not reliable for every si
    Always include:
    - source: "Site – Title (URL)", with the URL in parentheses and no "for private use only" remark;
    - what changed vs. the original (including a different step order and why), warnings, approximate conversions (e.g. from cups, section 3);
+   - "Welk apparaat:" (only for recipes with several appliances): who does what; and an alternative without the extra appliance ("Zonder KitchenAid: ...");
+   - richer or leaner cream than the source (section 3, "Following the source", point 7);
    - first run: stay with the device, watch the first batch and adjust times/speeds; note what worked, because the recipe is untested and falls outside the official Thermomix success guarantee;
    - for TM5: Created Recipes won't show on the device screen – cook from the phone, setting parameters by hand.
 8. Copyright warning – only in the chat answer, never in the recipe or its tips: this is someone else's recipe. Keep it private in Created Recipes for your own use and don't share or publish it without the author's permission (Cookidoo's own help says uploading recipes from third-party sources without permission is copyright infringement); only photos you took yourself may be used.

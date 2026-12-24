@@ -33,7 +33,8 @@ This is my reasoning from how both machines work, not a measured comparison. The
 
 - Choose per recipe whether the stand mixer is useful. If the user has none (or unknown), write the Thermomix-only or by-hand version first and, at most, one tip line: "With a stand mixer you could whip the meringue in less time – want that version?"
 - If the user has one and the recipe gains: write the order so nothing waits (for example start the pastry cream in the Thermomix, then whip the cream while it cools).
-- Mark the stand mixer steps like other outside steps: "Stand mixer: ...", with tool (whisk, flat beater, dough hook), KitchenAid speed (or intent), a time range and a doneness cue (stiff peaks, glossy, window pane, ribbon stage).
+- Name the bowl in every step of a recipe with several appliances ("de kom van de KitchenAid" or "de mengkom van de Thermomix"), also when transferring. Give the tool (whisk, flat beater, dough hook), KitchenAid speed (or intent), a time range and a doneness cue (stiff peaks, glossy, window pane, ribbon stage).
+- Tips get a topic "Welk apparaat:" (who does what) and an alternative without the extra appliance ("Zonder KitchenAid: ...").
 - Don't mix the machines inside one step. Add steps and action steps keep the same split inside each machine.
 - Bowl capacity and dough weight: say "for a 4.8 l bowl; check the maximum in your manual" when volume or dough weight matters; give a smaller batch or a split into two rounds if the recipe is large.
 - Cold ingredients for whipping cream, room temperature for cream cheese; state it when it matters.
@@ -54,3 +55,11 @@ If this file can't be read: treat the stand mixer as an optional tip only, give 
 - Baking: use the user's oven type; hot-air or combi hot-air about 15-20°C lower than the conventional value, check early. Macarons are sensitive to oven differences, say so.
 - Without a stand mixer: a hand blender's beater (if the manual allows) or a hand mixer for 100 g of whites; whipping in the Thermomix bowl is unreliable for macarons, say so.
 - Source check: add up the amounts in the ingredient list against the method (the test source listed 265 g icing sugar but used 70 g + 70 g in the shell; the rest is probably for the filling). When a list and a method disagree, use the method and say so.
+
+## 6. Split rules for cream and mousse recipes (from the user's test runs)
+
+- **Cream amounts:** the KitchenAid is better for larger amounts of cream (approx. 250 g and more) and for adding gelatin in a thin stream while it runs. Fold the rest in the same bowl afterwards. The Thermomix stays for grinding, chopping and heating.
+- **Small amounts (under approx. 200 g cream):** not with the butterfly whisk and not in the KitchenAid, but with the whipping disc of a hand blender (Bamix) in a tall measuring jug (`reference/hand-blender.md`). Hand whisk as an alternative in the tips. The butterfly needs at least approx. 200 g cream.
+- **Cold:** the first step of a recipe with a KitchenAid is "Zet de kom en de garde van de KitchenAid in de koelkast". Cream, bowl and whisk cold.
+- **Weighing:** ingredients for KitchenAid steps are not weighed on the Thermomix scale. Write "-> weigh separately: 250 g slagroom" below the step and say once in the tips that these are weighed separately (kitchen scale).
+- **Without a KitchenAid:** always an alternative in the tips ("Zonder KitchenAid: klop de slagroom in de mengkom met de vlinder in porties van minimaal 200 g, snelheid 3,5, max. ... sec, kijk mee"). The time is still to be filled in from a real test.

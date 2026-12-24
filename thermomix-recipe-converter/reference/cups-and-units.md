@@ -40,6 +40,8 @@ Step 2: convert by ingredient, never by volume alone. Per US cup (237 ml):
 | Dry breadcrumbs / panko | 115 / 55 | – |
 | Chocolate chips | 170 | – |
 | Peanut butter | 260 | 16 |
+| Caramel sauce, dulce de leche | 320 (1/4 cup = approx. 80 g) | 20 |
+| Ground pecans / ground nuts (fine) | 100-120 (2 tbsp = approx. 15 g) | 7.5 |
 
 - For a metric 250 ml cup, multiply the g-per-cup value by 250/237 (approx. +5.5%).
 - Salt: 1 tsp fine table salt approx. 6 g; coarse kosher salt is lighter (Diamond Crystal approx. 3 g, Morton approx. 5 g) – say which was assumed.
